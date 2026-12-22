@@ -29,6 +29,10 @@ These are Anthropic's own skills. If you want them, get them from Anthropic dire
 
 > `xlsx` (Anthropic) was de-bundled 2026-06-06 — its content is financial modeling, a misfit for academic/data-science work, and it carries the same non-redistributable license as `docx`.
 
+## Local change to one bundled script
+
+`citation-management/scripts/extract_metadata.py` differs from upstream in `_parse_url` and one new helper, `_host_is`: it decides whether a URL is a DOI, PubMed or arXiv link by comparing the host name (`urlparse(url).hostname`), not by looking for the domain anywhere in the URL (CodeQL `py/incomplete-url-substring-sanitization`). The change has been offered to nobody yet. `scripts/verify-skill-provenance.py` compares `SKILL.md` only, so it does not see this; `--sync` would overwrite the file, and `tests/test_extract_metadata_urls.py` fails if that happens.
+
 ## Binaries excluded
 
 For installation efficiency, large binary assets from upstream are NOT redistributed:
