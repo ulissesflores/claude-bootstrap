@@ -466,7 +466,7 @@ class MigrationPlanner:
     
     def generate_plan(self, spec: Dict[str, Any]) -> MigrationPlan:
         """Generate complete migration plan from specification"""
-        migration_id = hashlib.md5(json.dumps(spec, sort_keys=True).encode()).hexdigest()[:12]
+        migration_id = hashlib.sha256(json.dumps(spec, sort_keys=True).encode()).hexdigest()[:12]
         complexity = self._calculate_complexity(spec)
         phases = self._generate_phases(spec)
         risks = self._assess_risks(spec)
