@@ -15,6 +15,7 @@
 ![license](https://img.shields.io/badge/license-MIT-3fb950?style=flat-square)
 ![tests](https://img.shields.io/badge/tests-288%2F288-3fb950?style=flat-square)
 ![skills](https://img.shields.io/badge/skills-30%20provenance--verified-7C5CFF?style=flat-square)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18539/badge)](https://www.bestpractices.dev/projects/18539)
 
 [Perché](#perché-esiste) · [Installazione](#installazione) · [Avvio rapido](#avvio-rapido) · [Profili](#profili) · [Cosa ottieni](#cosa-ottieni) · [Docs](docs/) · [Contribuire](CONTRIBUTING.md)
 
