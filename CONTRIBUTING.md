@@ -1,5 +1,7 @@
 # Contributing to claude-bootstrap
 
+**English** · [Português (Brasil)](docs/community/CONTRIBUTING.pt-BR.md) · [Español](docs/community/CONTRIBUTING.es.md) · [Italiano](docs/community/CONTRIBUTING.it.md) · [עברית](docs/community/CONTRIBUTING.he.md)
+
 Thanks for being here. Whether you're fixing a typo, curating a skill, or adding a profile — contributions are welcome, and this guide makes the path obvious.
 
 > [!NOTE]
@@ -90,3 +92,5 @@ By participating you agree to the [Contributor Covenant](.github/CODE_OF_CONDUCT
 ## Questions
 
 [GitHub Discussions](https://github.com/ulissesflores/claude-bootstrap/discussions) for questions, ideas, or showing what you built.
+
+Participation is governed by the [Code of Conduct](.github/CODE_OF_CONDUCT.md).

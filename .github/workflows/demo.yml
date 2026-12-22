@@ -21,9 +21,9 @@ jobs:
   gif:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Set up Python
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: "3.13"
       - name: Install claude-bootstrap (so the demo runs the real CLI)
@@ -31,11 +31,11 @@ jobs:
       - name: Install ffmpeg (VHS dependency — vhs-action's own install step is flaky)
         run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - name: Render demo.gif with VHS
-        uses: charmbracelet/vhs-action@v3
+        uses: charmbracelet/vhs-action@0aaf74bab0f8f2acdeb31659800925cce8923073 # v3
         with:
           path: docs/assets/demo.tape
       - name: Render detect.gif with VHS
-        uses: charmbracelet/vhs-action@v3
+        uses: charmbracelet/vhs-action@0aaf74bab0f8f2acdeb31659800925cce8923073 # v3
         with:
           path: docs/assets/detect.tape
       - name: Commit the regenerated GIFs (if changed)
