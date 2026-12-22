@@ -1485,7 +1485,7 @@ class DatasetValidator:
         for img in images:
             try:
                 with open(img, 'rb') as f:
-                    file_hash = hashlib.md5(f.read()).hexdigest()
+                    file_hash = hashlib.sha256(f.read()).hexdigest()
 
                 if file_hash in hashes:
                     duplicates.append((img, hashes[file_hash]))

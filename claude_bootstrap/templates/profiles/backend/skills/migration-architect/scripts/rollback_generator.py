@@ -289,7 +289,7 @@ Incident Commander: {incident_commander}
     
     def generate_rollback_runbook(self, migration_plan: Dict[str, Any]) -> RollbackRunbook:
         """Generate comprehensive rollback runbook from migration plan"""
-        runbook_id = f"rb_{hashlib.md5(str(migration_plan).encode()).hexdigest()[:8]}"
+        runbook_id = f"rb_{hashlib.sha256(str(migration_plan).encode()).hexdigest()[:8]}"
         migration_id = migration_plan.get("migration_id", "unknown")
         migration_type = migration_plan.get("migration_type", "unknown")
         

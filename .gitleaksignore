@@ -1,0 +1,2 @@
+# False positive: the RFC 4122 example UUID in a template (the current text no longer carries it).
+0764e6e96c9ea9a39f47e55e4c693464caff2959:claude_bootstrap/templates/profiles/backend/skills/api-design-reviewer/SKILL.md:generic-api-key:270

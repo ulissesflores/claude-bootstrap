@@ -1,0 +1,43 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "claude-bootstrap — opinionated Claude Code project scaffolder",
+  "description": "A Python CLI that scaffolds Claude Code projects from the detected project type. It emits a layered CLAUDE.md, a .claude/settings.json permission baseline, curated MIT-licensed skill bundles per profile (universal-software, frontend, backend, data-science, devops, academic) and hierarchical subdirectory CLAUDE.md examples. It sits above obra/superpowers (declares a dependency, does not duplicate primitives). Detection-first, profile-based, idempotent.",
+  "identifier": "https://doi.org/10.5281/zenodo.21894809",
+  "codeRepository": "https://github.com/ulissesflores/claude-bootstrap",
+  "license": "https://spdx.org/licenses/MIT",
+  "version": "1.0.0",
+  "dateCreated": "2026-08-11",
+  "programmingLanguage": {
+    "@type": "ComputerLanguage",
+    "name": "Python",
+    "version": "3.11"
+  },
+  "keywords": [
+    "claude-code",
+    "scaffolding",
+    "project-bootstrap",
+    "CLAUDE.md",
+    "agent-skills",
+    "developer-tooling",
+    "profile-based"
+  ],
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "Carlos Ulisses",
+      "familyName": "Flores",
+      "@id": "https://orcid.org/0000-0002-6034-7765",
+      "url": "https://ulissesflores.com",
+      "sameAs": "https://lattes.cnpq.br/6905246706890561",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Codex Hash Research Laboratory, Codex Hash Ltda., Brazil"
+      }
+    }
+  ],
+  "relatedLink": [
+    "https://pypi.org/project/claude-bootstrap/",
+    "https://github.com/obra/superpowers"
+  ]
+}
