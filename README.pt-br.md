@@ -15,6 +15,7 @@ O `claude-bootstrap` inspeciona teu projeto, te diz **por que** escolheu um prof
 ![license](https://img.shields.io/badge/license-MIT-3fb950?style=flat-square)
 ![tests](https://img.shields.io/badge/tests-288%2F288-3fb950?style=flat-square)
 ![skills](https://img.shields.io/badge/skills-30%20provenance--verified-7C5CFF?style=flat-square)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18539/badge)](https://www.bestpractices.dev/projects/18539)
 
 [Por quê](#por-que-existe) · [Instalar](#instalação) · [Início rápido](#início-rápido) · [Profiles](#profiles) · [O que você ganha](#o-que-você-ganha) · [Docs](docs/pt-br/) · [Contribuir](CONTRIBUTING.md)
 
