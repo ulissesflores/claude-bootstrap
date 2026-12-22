@@ -14,7 +14,7 @@
 ![python](https://img.shields.io/badge/python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white)
 ![license](https://img.shields.io/badge/license-MIT-3fb950?style=flat-square)
 ![tests](https://img.shields.io/badge/tests-288%2F288-3fb950?style=flat-square)
-![skills](https://img.shields.io/badge/skills-30%20provenance--verified-7C5CFF?style=flat-square)
+![skills](https://img.shields.io/badge/skills-30%20pinned%20%C2%B7%201%20edited-7C5CFF?style=flat-square)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18539/badge)](https://www.bestpractices.dev/projects/18539)
 
 [למה](#למה-זה-קיים) · [התקנה](#התקנה) · [התחלה מהירה](#התחלה-מהירה) · [פרופילים](#פרופילים) · [מה אתה מקבל](#מה-אתה-מקבל) · [תיעוד](docs/) · [תרומה](CONTRIBUTING.md)
@@ -62,7 +62,7 @@
 - ✋ **לאשר לפני הכתיבה.** מציג את התוכנית דרך `--check`, שואל `[y/N]`, ולא כותב דבר אם תסרב. ניתן לדילוג עם `--yes`/`--non-interactive` עבור CI.
 - 🧱 **עץ `.claude/` אמיתי.** `CLAUDE.md` (מדיניות ≤60 שורות), `PROJECT-STATE.md`, בסיס הרשאות ב-`settings.json`, skills של הפרופיל + כללים תחומי-נתיב, וקבצי `CLAUDE.md` בתיקיות-משנה היכן שלתיקיה יש תפקיד נבדל.
 - ♻️ **אידמפוטנטי + הפיך.** הרצה חוזרת לעולם לא דורסת את העריכות שלך (יצירה-בלבד; `<file>.new` ב-`update`). manifest מתעד כל קובץ שנפלט כך ש-`claude-bootstrap uninstall` הופך את כל העניין — ו**שומר כל קובץ ששינית**.
-- 📦 **Skills מבוקרי-רישיון ומאומתי-מקור.** 30 skills מצורפים על פני הפרופילים: 25 מקובעים ל-commit במקור ו**מאומתי-תוכן** (`scripts/verify-skill-provenance.py`; משימת CI שבועית מסמנת סטיות), ועוד 5 skills **מקוריים** שנכתבו במאגר הזה תחת רישיון ה-MIT שלו. כל skill מצורף נושא רישיון הפצה־מחדש שקראנו בפועל — MIT או Apache-2.0 — כשהטקסט המלא נשלח לצדו. ארבעה skills של Anthropic **הוסרו מהחבילה ב-2026-07-26** משום שאינם מעניקים הרשאה כזו; אנחנו מפנים ל-upstream במקום להפיץ אותם מחדש.
+- 📦 **Skills מבוקרי-רישיון ומאומתי-מקור.** 30 skills מצורפים על פני הפרופילים: 25 מקובעים ל-commit במקור ו**מאומתי-תוכן** (`scripts/verify-skill-provenance.py`; משימת CI שבועית מסמנת סטיות), ועוד 5 skills **מקוריים** שנכתבו במאגר הזה תחת רישיון ה-MIT שלו. כל skill מצורף נושא רישיון הפצה־מחדש שקראנו בפועל — MIT או Apache-2.0 — כשהטקסט המלא נשלח לצדו. ארבעה skills של Anthropic **הוסרו מהחבילה ב-2026-07-26** משום שאינם מעניקים הרשאה כזו; אנחנו מפנים ל-upstream במקום להפיץ אותם מחדש. תוצאת הבדיקה היום: 16 זהות בייט-לבייט לקובץ ה-upstream הננעל, 8 נבדלות רק ברווחים בסוף שורה, ו-1 (`api-design-reviewer`) נבדלת בשורה אחת, שבה UUID לדוגמה הוחלף בממלא-מקום כדי לעבור את סריקת הסודות; 5 האחרות מקוריות.
 - 🧹 **אנטי-נפיחות בעיצוב.** הכול הוא Markdown/JSON פשוט שאתה יכול לקרוא, לערוך או למחוק — והכלי אומר לך איך (`--check`, `skill remove`, `uninstall`).
 
 ---

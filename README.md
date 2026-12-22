@@ -14,7 +14,7 @@
 ![python](https://img.shields.io/badge/python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white)
 ![license](https://img.shields.io/badge/license-MIT-3fb950?style=flat-square)
 ![tests](https://img.shields.io/badge/tests-288%2F288-3fb950?style=flat-square)
-![skills](https://img.shields.io/badge/skills-30%20provenance--verified-7C5CFF?style=flat-square)
+![skills](https://img.shields.io/badge/skills-30%20pinned%20%C2%B7%201%20edited-7C5CFF?style=flat-square)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18539/badge)](https://www.bestpractices.dev/projects/18539)
 
 [Why](#why-it-exists) · [Install](#install) · [Quick start](#quick-start) · [Profiles](#profiles) · [What you get](#what-you-get) · [Docs](docs/) · [Contributing](CONTRIBUTING.md)
@@ -60,7 +60,7 @@ Use native `/init` for a quick conversational `CLAUDE.md`. Reach for `claude-boo
 - ✋ **Confirm before write.** Shows the plan via `--check`, asks `[y/N]`, writes nothing on decline. Skippable with `--yes`/`--non-interactive` for CI.
 - 🧱 **A real `.claude/` tree.** `CLAUDE.md` (≤60-line policy), `PROJECT-STATE.md`, a `settings.json` permissions baseline, profile skills + path-scoped rules, and subdirectory `CLAUDE.md` files where a folder has a distinct role.
 - ♻️ **Idempotent + reversible.** Re-running never clobbers your edits (create-only; `<file>.new` on `update`). A manifest records every emitted file so `claude-bootstrap uninstall` reverses the whole thing — and **keeps any file you modified**.
-- 📦 **License-audited skills with verified provenance.** 30 bundled skills across profiles: 25 vendored, each pinned to an upstream commit and **content-verified** (`scripts/verify-skill-provenance.py`; a weekly CI job flags drift), plus 5 **first-party** skills authored in this repository under its own MIT licence. Every bundled skill carries a redistribution licence we actually read — MIT or Apache-2.0 — with its full text shipped alongside. Four Anthropic skills were **de-bundled 2026-07-26** because they carry no such grant; we point at upstream instead of redistributing them.
+- 📦 **License-audited skills with verified provenance.** 30 bundled skills across profiles: 25 vendored, each pinned to an upstream commit and **content-verified** (`scripts/verify-skill-provenance.py`; a weekly CI job flags drift), plus 5 **first-party** skills authored in this repository under its own MIT licence. Every bundled skill carries a redistribution licence we actually read — MIT or Apache-2.0 — with its full text shipped alongside. Four Anthropic skills were **de-bundled 2026-07-26** because they carry no such grant; we point at upstream instead of redistributing them. Result of that check today: 16 are byte-identical to the pinned upstream file, 8 differ only in trailing whitespace, and 1 (`api-design-reviewer`) differs in one line, where an example UUID was replaced by a placeholder to pass the secret scan; the other 5 are first-party.
 - 🧹 **Anti-bloat by design.** Everything is plain Markdown/JSON you can read, edit, or delete — and the tool tells you how (`--check`, `skill remove`, `uninstall`).
 
 ---
