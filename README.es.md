@@ -13,7 +13,7 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21894809.svg)](https://doi.org/10.5281/zenodo.21894809)
 ![python](https://img.shields.io/badge/python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white)
 ![license](https://img.shields.io/badge/license-MIT-3fb950?style=flat-square)
-![tests](https://img.shields.io/badge/tests-271%2F271-3fb950?style=flat-square)
+![tests](https://img.shields.io/badge/tests-288%2F288-3fb950?style=flat-square)
 ![skills](https://img.shields.io/badge/skills-30%20provenance--verified-7C5CFF?style=flat-square)
 
 [Por qué](#por-qué-existe) · [Instalación](#instalación) · [Inicio rápido](#inicio-rápido) · [Perfiles](#perfiles) · [Qué obtienes](#qué-obtienes) · [Docs](docs/) · [Contribuir](CONTRIBUTING.md)

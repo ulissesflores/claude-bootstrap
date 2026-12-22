@@ -13,7 +13,7 @@ O `claude-bootstrap` inspeciona teu projeto, te diz **por que** escolheu um prof
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21894809.svg)](https://doi.org/10.5281/zenodo.21894809)
 ![python](https://img.shields.io/badge/python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white)
 ![license](https://img.shields.io/badge/license-MIT-3fb950?style=flat-square)
-![tests](https://img.shields.io/badge/tests-271%2F271-3fb950?style=flat-square)
+![tests](https://img.shields.io/badge/tests-288%2F288-3fb950?style=flat-square)
 ![skills](https://img.shields.io/badge/skills-30%20provenance--verified-7C5CFF?style=flat-square)
 
 [Por quê](#por-que-existe) · [Instalar](#instalação) · [Início rápido](#início-rápido) · [Profiles](#profiles) · [O que você ganha](#o-que-você-ganha) · [Docs](docs/pt-br/) · [Contribuir](CONTRIBUTING.md)
