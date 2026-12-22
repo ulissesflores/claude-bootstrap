@@ -14,7 +14,7 @@
 ![python](https://img.shields.io/badge/python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white)
 ![license](https://img.shields.io/badge/license-MIT-3fb950?style=flat-square)
 ![tests](https://img.shields.io/badge/tests-288%2F288-3fb950?style=flat-square)
-![skills](https://img.shields.io/badge/skills-30%20provenance--verified-7C5CFF?style=flat-square)
+![skills](https://img.shields.io/badge/skills-30%20pinned%20%C2%B7%201%20edited-7C5CFF?style=flat-square)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18539/badge)](https://www.bestpractices.dev/projects/18539)
 
 [Perché](#perché-esiste) · [Installazione](#installazione) · [Avvio rapido](#avvio-rapido) · [Profili](#profili) · [Cosa ottieni](#cosa-ottieni) · [Docs](docs/) · [Contribuire](CONTRIBUTING.md)
@@ -60,7 +60,7 @@ Usa `/init` nativo per un rapido `CLAUDE.md` conversazionale. Affidati a `claude
 - ✋ **Conferma prima di scrivere.** Mostra il piano con `--check`, chiede `[y/N]`, non scrive nulla in caso di rifiuto. Saltabile con `--yes`/`--non-interactive` per la CI.
 - 🧱 **Un vero albero `.claude/`.** `CLAUDE.md` (policy ≤60 righe), `PROJECT-STATE.md`, una baseline di permessi in `settings.json`, skill del profilo + regole con ambito di percorso, e file `CLAUDE.md` nelle sottocartelle dove una cartella ha un ruolo distinto.
 - ♻️ **Idempotente + reversibile.** La riesecuzione non sovrascrive mai le tue modifiche (solo creazione; `<file>.new` in caso di `update`). Un manifest registra ogni file generato, così `claude-bootstrap uninstall` annulla l'intera operazione — e **mantiene qualunque file tu abbia modificato**.
-- 📦 **Skill verificate sotto il profilo della licenza, provenance-verified.** 30 skill in bundle distribuite tra i profili: 25 fissate a un commit upstream e **verificate nel contenuto** (`scripts/verify-skill-provenance.py`; un job CI settimanale segnala i disallineamenti), più 5 skill **proprie**, scritte in questo repository sotto la sua licenza MIT. Ogni skill in bundle porta una licenza di ridistribuzione che abbiamo davvero letto — MIT o Apache-2.0 — con il testo integrale incluso accanto. Quattro skill di Anthropic sono state **rimosse dal bundle il 2026-07-26** perché non concedono quel diritto; puntiamo all'upstream invece di ridistribuirle.
+- 📦 **Skill verificate sotto il profilo della licenza, provenance-verified.** 30 skill in bundle distribuite tra i profili: 25 fissate a un commit upstream e **verificate nel contenuto** (`scripts/verify-skill-provenance.py`; un job CI settimanale segnala i disallineamenti), più 5 skill **proprie**, scritte in questo repository sotto la sua licenza MIT. Ogni skill in bundle porta una licenza di ridistribuzione che abbiamo davvero letto — MIT o Apache-2.0 — con il testo integrale incluso accanto. Quattro skill di Anthropic sono state **rimosse dal bundle il 2026-07-26** perché non concedono quel diritto; puntiamo all'upstream invece di ridistribuirle. Esito di quel controllo oggi: 16 sono identiche byte per byte al file upstream fissato, 8 differiscono solo per gli spazi finali e 1 (`api-design-reviewer`) differisce in una riga, dove un UUID di esempio è stato sostituito da un segnaposto per superare la scansione dei segreti; le altre 5 sono proprie.
 - 🧹 **Anti-bloat per progettazione.** Tutto è semplice Markdown/JSON che puoi leggere, modificare o eliminare — e lo strumento ti dice come (`--check`, `skill remove`, `uninstall`).
 
 ---
