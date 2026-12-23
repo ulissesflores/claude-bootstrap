@@ -125,4 +125,9 @@ jobs:
         run: |
           TAG="${GITHUB_REF#refs/tags/}"
           [[ -z "$TAG" || "$TAG" == "${GITHUB_REF}" ]] && TAG="${{ inputs.version }}"
+          # A GitHub Release archives the version on Zenodo and mints a DOI, so it is created by hand.
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            echo "::notice::No GitHub Release for $TAG yet; nothing to attach. Create it, then re-run this job."
+            exit 0
+          fi
           gh release upload "$TAG" dist/* --clobber

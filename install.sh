@@ -6,7 +6,7 @@
 #   curl -sSL https://raw.githubusercontent.com/ulissesflores/claude-bootstrap/main/install.sh | bash
 #
 # Or:
-#   curl -sSL https://raw.githubusercontent.com/ulissesflores/claude-bootstrap/main/install.sh | bash -s -- --version 1.0.0
+#   curl -sSL https://raw.githubusercontent.com/ulissesflores/claude-bootstrap/main/install.sh | bash -s -- --version 1.0.1
 #
 # What it does:
 #   1. Verify Python 3.11+ is installed.
@@ -31,7 +31,7 @@ install.sh — install claude-bootstrap CLI
 
 Usage:
   curl -sSL <url>/install.sh | bash
-  curl -sSL <url>/install.sh | bash -s -- --version 1.0.0
+  curl -sSL <url>/install.sh | bash -s -- --version 1.0.1
 
 Options:
   --version <ver>   pin to specific PyPI version (default: latest)

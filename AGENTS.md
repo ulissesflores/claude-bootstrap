@@ -6,7 +6,7 @@
 
 ## Estado atual do repo
 
-`v1.0.0` — engine completo (`claude_bootstrap/` + wrapper `bin/bootstrap.sh`), 6 profiles com skills reais e provenance pinada, monorepo multi-profile, CI verde.
+`v1.0.1` — engine completo (`claude_bootstrap/` + wrapper `bin/bootstrap.sh`), 6 profiles com skills reais e provenance pinada, monorepo multi-profile, CI verde.
 
 **Profiles** (skills embarcadas por profile):
 
