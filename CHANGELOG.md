@@ -6,6 +6,10 @@ The format follows [Keep a Changelog v1.1.0](https://keepachangelog.com/en/1.1.0
 
 ## [Unreleased]
 
+## [1.0.1] — 2026-12-23
+
+Bug-fix release: `update`, `uninstall` and the `skill` commands no longer lose what the user wrote.
+
 ### User content is no longer lost on uninstall or update (2026-12-23)
 
 The faults in what `uninstall`, `update` and the `skill` commands keep are present in 1.0.0-rc1 and

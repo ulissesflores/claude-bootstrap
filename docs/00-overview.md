@@ -13,7 +13,7 @@
 - **Human-readable docs** (`docs/`) explaining the *why* behind each choice, with source URLs
 - **An idempotent Python engine** (the `claude_bootstrap/` package, with `bin/bootstrap.sh` as a thin shell wrapper) automating the *how*
 
-**Current status**: `v1.0.0` — first public release (2026-08-11). The engine is complete, 6 profiles are populated (plus multi-profile support for monorepos), there is a plugin marketplace, and the CI suite is green (the live test count is the README badge). The release process stays documented in [`RELEASE.md`](../RELEASE.md).
+**Current status**: `v1.0.1` (2026-12-23), a bug-fix release; first public release on 2026-08-11. The engine is complete, 6 profiles are populated (plus multi-profile support for monorepos), there is a plugin marketplace, and the CI suite is green (the live test count is the README badge). The release process stays documented in [`RELEASE.md`](../RELEASE.md).
 
 ---
 

@@ -54,16 +54,16 @@
 
 ## התקנה
 
-**גרסה 1.0.0, זו שב-PyPI, עלולה למחוק דברים שכתבתם** בעת עדכון או הסרה: שורות ב-`.gitignore`, קבצים שזהים לתבניות שלה, והצעות `<file>.new` או סקילים שערכתם. בגרסה `v1.0.0-rc1` נמצא אותו קוד. התיקון נמצא ב-`main`, ועדיין לא פורסמה גרסה שכוללת אותו. אם התקנתם באחת מהן, העתיקו קודם את הקבצים האלה: הרישום שלה של מה שכתבה חלקי, וגרסה חדשה יותר אינה יכולה לתקן אותו.
+**שדרגו אם אתם משתמשים ב-1.0.0.** גרסה 1.0.0, וגם `v1.0.0-rc1` שבה אותו קוד, עלולה למחוק דברים שכתבתם בעת עדכון או הסרה: שורות ב-`.gitignore`, קבצים שזהים לתבניות שלה, והצעות `<file>.new` או סקילים שערכתם. גרסה 1.0.1 מתקנת זאת. אם התקנתם באחת הישנות, העתיקו את הקבצים האלה לפני עדכון או הסרה: הרישום שלה של מה שכתבה חלקי, וגרסה חדשה יותר אינה יכולה לתקן אותו.
 
-התקינו מ-`main`, שכולל את התיקון שתואר למעלה:
+התקינו מ-PyPI:
 
 ```bash
-uv tool install git+https://github.com/ulissesflores/claude-bootstrap
-# pipx install git+https://github.com/ulissesflores/claude-bootstrap
+uv tool install claude-bootstrap
+# pipx install claude-bootstrap
 ```
 
-החבילה ב-PyPI היא גרסה **1.0.0**, שפורסמה ב-2026-08-11. הפקודות `uv tool install claude-bootstrap`, `pipx install claude-bootstrap`, `pip install claude-bootstrap` והסקריפט [`install.sh`](install.sh) מתקינים את הגרסה הזאת, בלי התיקון. גם `main` מדווח `v1.0.0`, כי לא פורסמה גרסה חדשה יותר.
+או הריצו את [`install.sh`](install.sh), שמתקין את אותה חבילה. לשדרוג: `uv tool upgrade claude-bootstrap` או `pipx upgrade claude-bootstrap`.
 
 נדרש **Python 3.11 ומעלה**.
 

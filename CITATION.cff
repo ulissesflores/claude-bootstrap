@@ -21,8 +21,8 @@ authors:
 repository-code: "https://github.com/ulissesflores/claude-bootstrap"
 url: "https://github.com/ulissesflores/claude-bootstrap"
 license: MIT
-version: 1.0.0
-date-released: 2026-08-11
+version: 1.0.1
+date-released: 2026-12-23
 keywords:
   - claude-code
   - scaffolding
@@ -53,7 +53,7 @@ preferred-citation:
       orcid: "https://orcid.org/0000-0002-6034-7765"
       affiliation: "Codex Hash Research Laboratory, Codex Hash Ltda., Brazil"
   year: 2026
-  version: 1.0.0
+  version: 1.0.1
   doi: "10.5281/zenodo.21894809"
   url: "https://doi.org/10.5281/zenodo.21894809"
   license: MIT

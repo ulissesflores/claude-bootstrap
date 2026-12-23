@@ -13,7 +13,7 @@
 - **Doc humano-legível** (`docs/`) explicando o porquê de cada escolha com URLs fonte
 - **Engine Python idempotente** (o pacote `claude_bootstrap/`, com `bin/bootstrap.sh` como wrapper shell fino) que automatiza o como
 
-**Status atual**: `v1.0.0` — primeiro release público (2026-08-11). Engine completo, 6 profiles populados (+ multi-profile para monorepos), marketplace de plugins e suíte verde no CI (a contagem viva fica no badge da README). O processo de release segue documentado em [`RELEASE.md`](../../RELEASE.md).
+**Status atual**: `v1.0.1` (2026-12-23), versão de correção; primeiro release público em 2026-08-11. Engine completo, 6 profiles populados (+ multi-profile para monorepos), marketplace de plugins e suíte verde no CI (a contagem viva fica no badge da README). O processo de release segue documentado em [`RELEASE.md`](../../RELEASE.md).
 
 ---
 

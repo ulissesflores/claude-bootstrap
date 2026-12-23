@@ -52,16 +52,16 @@ Use o `/init` para um `CLAUDE.md` tirado do seu código. Use o `claude-bootstrap
 
 ## Instalação
 
-**A versão 1.0.0, a que está no PyPI, pode apagar o que você escreveu** ao atualizar ou desinstalar: linhas do `.gitignore`, arquivos idênticos aos modelos dela, e propostas `<arquivo>.new` ou skills que você editou. A `v1.0.0-rc1` tem o mesmo código. A correção está na `main`, ainda sem versão publicada. Se você instalou com uma delas, copie antes esses arquivos: o registro do que ela escreveu é incompleto, e uma versão mais nova não o conserta.
+**Atualize se você usa a 1.0.0.** A versão 1.0.0, e a `v1.0.0-rc1` com o mesmo código, pode apagar o que você escreveu ao atualizar ou desinstalar: linhas do `.gitignore`, arquivos idênticos aos modelos dela, e propostas `<arquivo>.new` ou skills que você editou. A versão 1.0.1 corrige isso. Se você instalou com uma das antigas, copie esses arquivos antes de atualizar ou desinstalar: o registro do que ela escreveu é incompleto, e uma versão mais nova não o conserta.
 
-Instale a partir da `main`, que tem a correção descrita acima:
+Instale pelo PyPI:
 
 ```bash
-uv tool install git+https://github.com/ulissesflores/claude-bootstrap
-# pipx install git+https://github.com/ulissesflores/claude-bootstrap
+uv tool install claude-bootstrap
+# pipx install claude-bootstrap
 ```
 
-O pacote no PyPI é a versão **1.0.0**, publicada em 2026-08-11. `uv tool install claude-bootstrap`, `pipx install claude-bootstrap`, `pip install claude-bootstrap` e o [`install.sh`](install.sh) instalam essa versão, sem a correção. A `main` também informa `v1.0.0`, porque nenhuma versão mais nova foi publicada.
+Ou rode o [`install.sh`](install.sh), que instala o mesmo pacote. Para atualizar: `uv tool upgrade claude-bootstrap` ou `pipx upgrade claude-bootstrap`.
 
 Requer **Python 3.11 ou posterior**.
 

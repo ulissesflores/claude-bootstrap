@@ -3,7 +3,7 @@
   "owner": { "name": "Carlos Ulisses Flores", "email": "c.ulisses@gmail.com", "url": "https://ulissesflores.com" },
   "metadata": {
     "description": "Curated skill bundles per domain profile, under MIT or Apache-2.0, from claude-bootstrap. Install a domain bundle directly with /plugin, or use the claude-bootstrap CLI to scaffold a full project (CLAUDE.md + settings + bundles).",
-    "version": "1.0.0"
+    "version": "1.0.1"
   },
   "plugins": [
     {
