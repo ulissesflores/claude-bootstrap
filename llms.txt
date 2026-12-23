@@ -1,6 +1,6 @@
 # claude-bootstrap
 
-> Python CLI that scaffolds Claude Code projects from the detected project type. A layer above `superpowers` (it declares the dependency rather than competing with it). Emits a layered CLAUDE.md, `.claude/settings.json` (permission baseline), license-audited skill bundles (MIT / Apache-2.0) per profile, and hierarchical per-subdirectory CLAUDE.md files in monorepos. Detection-first, profile-based, idempotent, with a reversible manifest and skill provenance auditing. Status: `1.0.0` (first public release, 2026-08-11) — 6 profiles (universal-software, frontend, backend, data-science, devops, academic), 30 bundled skills (25 vendored under a commit pin + 5 first-party MIT), suite green.
+> Python CLI that scaffolds Claude Code projects from the detected project type. A layer above `superpowers` (it detects it and does not bundle it). Emits a layered CLAUDE.md, `.claude/settings.json` (permission baseline), license-audited skill bundles (MIT / Apache-2.0) per profile, and hierarchical per-subdirectory CLAUDE.md files in monorepos. Detection-first, profile-based, idempotent, with a reversible manifest and skill provenance auditing. Status: `1.0.0` (first public release, 2026-08-11) — 6 profiles (universal-software, frontend, backend, data-science, devops, academic), 30 bundled skills (25 vendored under a commit pin + 5 first-party MIT), suite green.
 
 ## Documentation
 

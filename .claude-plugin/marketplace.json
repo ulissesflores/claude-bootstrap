@@ -2,7 +2,7 @@
   "name": "claude-bootstrap",
   "owner": { "name": "Carlos Ulisses Flores", "email": "c.ulisses@gmail.com", "url": "https://ulissesflores.com" },
   "metadata": {
-    "description": "Curated, license-audited MIT skill bundles per domain profile, from claude-bootstrap. Install a domain bundle directly with /plugin, or use the claude-bootstrap CLI to scaffold a full project (CLAUDE.md + settings + bundles).",
+    "description": "Curated skill bundles per domain profile, under MIT or Apache-2.0, from claude-bootstrap. Install a domain bundle directly with /plugin, or use the claude-bootstrap CLI to scaffold a full project (CLAUDE.md + settings + bundles).",
     "version": "1.0.0"
   },
   "plugins": [
@@ -14,7 +14,7 @@
     {
       "name": "frontend",
       "source": "./claude_bootstrap/templates/profiles/frontend",
-      "description": "Frontend skills: React/Tailwind artifacts, webapp testing, browser automation, UI design systems (7 skills, MIT)."
+      "description": "Frontend skills: React/Tailwind artifacts, webapp testing, browser automation, UI design systems (7 skills: 4 MIT, 3 Apache-2.0)."
     },
     {
       "name": "data-science",

@@ -19,6 +19,12 @@
 > `xlsx` (Anthropic) was de-bundled 2026-06-06 — its content is financial modeling, a misfit for
 > data-science.
 
+## Local change to one bundled script
+
+`senior-computer-vision/scripts/dataset_pipeline_builder.py` uses SHA-256 instead of MD5 to compare
+files. `scripts/verify-skill-provenance.py` compares `SKILL.md` only, so it does not see this;
+`--sync` would overwrite the file.
+
 ## Binaries excluded
 
 - Upstream test files (`tests/`) and `__pycache__` — irrelevant to redistribution

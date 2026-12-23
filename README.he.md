@@ -5,178 +5,141 @@
   <img src="docs/assets/logo-light.svg" alt="claude-bootstrap" width="430">
 </picture>
 
-### לזהות, לבנות ולהפוך הגדרה מלאה של Claude Code — בפקודה אחת.
+### בונה את התצורה של Claude Code בפקודה אחת, ומסיר אותה בפקודה אחרת.
 
-`claude-bootstrap` בוחן את הפרויקט שלך, מסביר לך **למה** בחר פרופיל מסוים, מציג את התוכנית, שואל פעם אחת — ואז פולט עץ `.claude/` מלא: בסיס הרשאות, skills **מבוקרי-רישיון** ונבחרים בקפידה, וכללים תחומי-נתיב. אידמפוטנטי, עם `--check` ו-`uninstall` אמיתי.
+הכלי `claude-bootstrap` בוחן את הפרויקט, מציג את הסימנים שמצא ואת הקבצים שיכתוב, ושואל לפני הכתיבה. הוא יוצר `CLAUDE.md`, בסיס הרשאות ב-`.claude/settings.json`, את הסקילים של הפרופיל שנבחר, ובחמישה מתוך שישה פרופילים גם כללים לפי נתיב.
 
 ![status](https://img.shields.io/badge/status-stable-3fb950?style=flat-square)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21894809.svg)](https://doi.org/10.5281/zenodo.21894809)
+[![PyPI](https://img.shields.io/pypi/v/claude-bootstrap?style=flat-square)](https://pypi.org/project/claude-bootstrap/)
 ![python](https://img.shields.io/badge/python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white)
 ![license](https://img.shields.io/badge/license-MIT-3fb950?style=flat-square)
-![tests](https://img.shields.io/badge/tests-288%2F288-3fb950?style=flat-square)
-![skills](https://img.shields.io/badge/skills-30%20pinned%20%C2%B7%201%20edited-7C5CFF?style=flat-square)
+![tests](https://img.shields.io/badge/tests-321%20collected-3fb950?style=flat-square)
+![skills](https://img.shields.io/badge/skills-25%20pinned%20%C2%B7%205%20first--party%20%C2%B7%201%20edited%20SKILL.md-7C5CFF?style=flat-square)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18539/badge)](https://www.bestpractices.dev/projects/18539)
 
-[למה](#למה-זה-קיים) · [התקנה](#התקנה) · [התחלה מהירה](#התחלה-מהירה) · [פרופילים](#פרופילים) · [מה אתה מקבל](#מה-אתה-מקבל) · [תיעוד](docs/) · [תרומה](CONTRIBUTING.md)
+[למה](#למה-זה-קיים) · [התקנה](#התקנה) · [התחלה מהירה](#התחלה-מהירה) · [פרופילים](#פרופילים) · [מה מקבלים](#מה-מקבלים) · [תיעוד](docs/) · [תרומה](CONTRIBUTING.md) · [דף הפרויקט](https://ulissesflores.com/he/repositorios/claude-bootstrap)
 
 <br/>
 
-<img src="docs/assets/demo.gif" alt="claude-bootstrap init: detect → plan → emit → reversible uninstall" width="860">
+<img src="docs/assets/demo.gif" alt="claude-bootstrap init: זיהוי, תוכנית, התקנה, הסרה" width="860">
 
-🌐 [English](README.md) · [Português](README.pt-br.md) · [Español](README.es.md) · [Italiano](README.it.md) · [עברית](README.he.md)
+🌐 [English](README.md) · [Português](README.pt-br.md) · [Español](README.es.md) · [Italiano](README.it.md) · **עברית**
 
 </div>
 
 <div dir="rtl">
 
-<!-- Badges to enable post-release (the PyPI ones need the package on PyPI):
-![PyPI](https://img.shields.io/pypi/v/claude-bootstrap?style=flat-square)
-![Downloads](https://img.shields.io/pypi/dm/claude-bootstrap?style=flat-square)
-![CI](https://img.shields.io/github/actions/workflow/status/ulissesflores/claude-bootstrap/ci.yml?branch=main&style=flat-square)
--->
-
-> [!NOTE]
-> **`v1.0.0` — שחרור ציבורי ראשון (2026-08-11).** התקן מתוך clone או עם `pip install git+https://github.com/ulissesflores/claude-bootstrap` ([התקנה](#התקנה)). שם החבילה ב-PyPI מגיע דרך ה-release workflow.
-
----
-
 ## למה זה קיים
 
-ל-Claude Code יש `/init` משלו — וגם הגדרה אינטראקטיבית מאחורי `CLAUDE_CODE_NEW_INIT=1` — שכותב `CLAUDE.md`. `claude-bootstrap` **אינו תחליף**; הוא משלים, ובמכוון עושה יותר בצירים החשובים להגדרה ניתנת-לשחזור וניתנת-לביקורת שאתה מריץ מחדש על פני הרבה ריפוזיטוריז:
+ל-Claude Code יש פקודת `/init` משלו, שכותבת `CLAUDE.md`, וגם תצורה אינטראקטיבית, שמופעלת באמצעות `CLAUDE_CODE_NEW_INIT=1` ומציעה גם סקילים ו-hooks. הכלי `claude-bootstrap` **אינו מחליף אותן**. הוא עונה על צורך אחר: אותו בסיס, שחוזר על עצמו במאגרים רבים.
 
-| | `claude /init` המובנה | `claude-bootstrap` |
+| | `/init` ברירת המחדל | `claude-bootstrap` |
 |---|---|---|
-| **כותב** | `CLAUDE.md` (שיחתי; חוקר את הקוד שלך) | את כל עץ `.claude/` מתוך **פרופיל מזוהה** |
-| **הרשאות** | **אינו** נוגע ב-`settings.json` | פולט **בסיס** allow/deny ב-`settings.json` |
-| **Skills / כללים** | — | חבילות skills מבוקרות-רישיון, **מאומתות-מקור**, וכללים תחומי-נתיב |
-| **הרצה חוזרת** | לכל סשן | **אידמפוטנטי**, עם `--check`, `uninstall` מלא, manifest לכל קובץ |
-| **ביטחון** | — | מציג *למה* הפרופיל נבחר, שואל לפני הכתיבה, כל ארטיפקט ניתן לגיזום |
+| **כותב** | קובץ `CLAUDE.md`, אחרי סקירת הקוד | `CLAUDE.md`, `PROJECT-STATE.md` ועץ `.claude/` של **פרופיל** |
+| **הרשאות** | לא כותב אותן | ברירות המחדל של **הרשאות וחסימות** ב-`settings.json` |
+| **סקילים / כללים** | לא מתקין אותם | הסקילים של הפרופיל, עם נוסח הרישיונות, והכללים שלו |
+| **הסרה** | ידנית | `uninstall`, לפי מניפסט עם גיבוב לכל קובץ |
 
-השתמש ב-`/init` המובנה ל-`CLAUDE.md` שיחתי וזריז. פנה אל `claude-bootstrap` כשאתה רוצה בסיס `.claude/` **ניתן-לשחזור, ניתן-לביקורת ומבוסס-פרופיל**. (עוד: [`docs/02-state-of-the-art.md`](docs/02-state-of-the-art.md) §7.2.)
+השתמשו ב-`/init` כדי לקבל `CLAUDE.md` שנגזר מהקוד שלכם. השתמשו ב-`claude-bootstrap` כדי לקבל בסיס שאפשר לחזור עליו ולהסיר אותו. עוד ב-[`docs/02-state-of-the-art.md`](docs/02-state-of-the-art.md), סעיף 7.2 (באנגלית).
 
----
+## מה מקבלים
 
-## מה אתה מקבל
-
-- 🔎 **לזהות, ואז להסביר.** סורק את הפרויקט ומדפיס את *הראיות* לפרופיל שבחר (למשל `pyproject.toml found, torch in deps → data-science`) — אף פעם לא קופסה שחורה.
-- ✋ **לאשר לפני הכתיבה.** מציג את התוכנית דרך `--check`, שואל `[y/N]`, ולא כותב דבר אם תסרב. ניתן לדילוג עם `--yes`/`--non-interactive` עבור CI.
-- 🧱 **עץ `.claude/` אמיתי.** `CLAUDE.md` (מדיניות ≤60 שורות), `PROJECT-STATE.md`, בסיס הרשאות ב-`settings.json`, skills של הפרופיל + כללים תחומי-נתיב, וקבצי `CLAUDE.md` בתיקיות-משנה היכן שלתיקיה יש תפקיד נבדל.
-- ♻️ **אידמפוטנטי + הפיך.** הרצה חוזרת לעולם לא דורסת את העריכות שלך (יצירה-בלבד; `<file>.new` ב-`update`). manifest מתעד כל קובץ שנפלט כך ש-`claude-bootstrap uninstall` הופך את כל העניין — ו**שומר כל קובץ ששינית**.
-- 📦 **Skills מבוקרי-רישיון ומאומתי-מקור.** 30 skills מצורפים על פני הפרופילים: 25 מקובעים ל-commit במקור ו**מאומתי-תוכן** (`scripts/verify-skill-provenance.py`; משימת CI שבועית מסמנת סטיות), ועוד 5 skills **מקוריים** שנכתבו במאגר הזה תחת רישיון ה-MIT שלו. כל skill מצורף נושא רישיון הפצה־מחדש שקראנו בפועל — MIT או Apache-2.0 — כשהטקסט המלא נשלח לצדו. ארבעה skills של Anthropic **הוסרו מהחבילה ב-2026-07-26** משום שאינם מעניקים הרשאה כזו; אנחנו מפנים ל-upstream במקום להפיץ אותם מחדש. תוצאת הבדיקה היום: 16 זהות בייט-לבייט לקובץ ה-upstream הננעל, 8 נבדלות רק ברווחים בסוף שורה, ו-1 (`api-design-reviewer`) נבדלת בשורה אחת, שבה UUID לדוגמה הוחלף בממלא-מקום כדי לעבור את סריקת הסודות; 5 האחרות מקוריות.
-- 🧹 **אנטי-נפיחות בעיצוב.** הכול הוא Markdown/JSON פשוט שאתה יכול לקרוא, לערוך או למחוק — והכלי אומר לך איך (`--check`, `skill remove`, `uninstall`).
-
----
+- 🔎 **מציג את הסימנים.** הפקודה `detect` מדפיסה מה נמצא ואיזה פרופיל היא מציעה: אם `torch` מופיע ב-`pyproject.toml`, היא מציעה `data-science`. היא מסתמכת על שמות קבצים ומילים, ולכן עלולה לטעות. בהרצה אינטראקטיבית אתם בוחרים את הפרופיל, אלא אם נמצאו שניים או יותר; `--profile` קובע אותו ישירות.
+- ✋ **שואל לפני הכתיבה.** הפקודה `init` מנהלת ריאיון קצר, מציגה את התוכנית ושואלת `[y/N]`; אם עונים לא, שום דבר לא נכתב. `--yes` מדלג על התוכנית ועל השאלה הזאת, אבל לא על הריאיון. ב-CI השתמשו ב-`--non-interactive`.
+- 🧱 **כותב את הקבצים.** `CLAUDE.md` (יעד: עד 60 שורות), `PROJECT-STATE.md`, `settings.json`, הסקילים והכללים של הפרופיל, ודוגמאות `CLAUDE.md` לתיקיות משנה.
+- ♻️ **אפשר לחזור עליו ולבטל אותו.** הרצה חוזרת של `init` שומרת את הקבצים הקיימים, אלא אם מוסיפים `--force`, ורק מוסיפה ל-`.gitignore` את התבניות החסרות. כשקובץ שונה, הפקודה `update` כותבת את הגרסה שלה לצד הגרסה שלכם, בשם `<file>.new`, ושומרת הצעה שערכתם. הפקודה `uninstall` מסירה את מה שההתקנה כתבה **ושומרת את הקבצים שערכתם**. ב-`.gitignore` היא מוציאה רק את הבלוק שלה; אם ערכתם בתוך הבלוק, הבלוק נשאר. מה שמגיעים אליו דרך קישור סימבולי נשאר במקומו.
+- 📦 **אומר מאין בא כל סקיל.** בפרופילים יש 30 סקילים: 25 הועתקו משלושה מאגרים ציבוריים, כל אחד מקובע לקומיט מסוים, ו-5 נכתבו כאן. לכל אחד מצורף נוסח הרישיון, MIT או Apache-2.0. הסקריפט `scripts/verify-skill-provenance.py` משווה את קובץ `SKILL.md` של ה-25 למקור: 16 זהים, 8 שונים רק ברווחים, ו-1 (`api-design-reviewer`) נערך כאן, כשמזהה UUID לדוגמה הוחלף במציין מקום כדי לעבור את סריקת הסודות. גם ארבעה סקריפטים נערכו כאן, כמצוין בהודעות של הפרופילים. שאר הקבצים של כל סקיל אינם נכללים בהשוואה הזאת, שה-CI חוזר עליה בכל שבוע.
+- 🧹 **משאיר את השליטה אצלכם.** ההגדרות, ההוראות והכללים הם טקסט שאפשר לערוך. חלק מהסקילים כוללים גם סקריפטים. הפקודה `claude-bootstrap skill remove NAME` מוחקת סקיל אחד.
 
 ## התקנה
 
-> [!IMPORTANT]
-> עדיין לא ב-PyPI — התקן מתוך clone:
->
-> ```bash
-> git clone https://github.com/ulissesflores/claude-bootstrap
-> cd claude-bootstrap
-> bin/bootstrap.sh init --profile=universal-software      # or: uv run -m claude_bootstrap.cli init
-> ```
+**גרסה 1.0.0, זו שב-PyPI, עלולה למחוק דברים שכתבתם** בעת עדכון או הסרה: שורות ב-`.gitignore`, קבצים שזהים לתבניות שלה, והצעות `<file>.new` או סקילים שערכתם. בגרסה `v1.0.0-rc1` נמצא אותו קוד. התיקון נמצא ב-`main`, ועדיין לא פורסמה גרסה שכוללת אותו. אם התקנתם באחת מהן, העתיקו קודם את הקבצים האלה: הרישום שלה של מה שכתבה חלקי, וגרסה חדשה יותר אינה יכולה לתקן אותו.
 
-שיטת ה-curl פעילה כבר עכשיו; `uv` / `pipx` / `pip` יופעלו כשהחבילה תגיע ל-PyPI:
+התקינו מ-`main`, שכולל את התיקון שתואר למעלה:
 
-| שיטה | פקודה |
-|---|---|
-| uv (מומלץ) | `uv tool install claude-bootstrap` |
-| pipx | `pipx install claude-bootstrap` |
-| pip | `pip install claude-bootstrap` |
-| curl | `curl -LsSf https://raw.githubusercontent.com/ulissesflores/claude-bootstrap/main/install.sh \| bash` |
+```bash
+uv tool install git+https://github.com/ulissesflores/claude-bootstrap
+# pipx install git+https://github.com/ulissesflores/claude-bootstrap
+```
 
-אימות: `claude-bootstrap version` → `v1.0.0` ומעלה. דורש **Python 3.11+**.
+החבילה ב-PyPI היא גרסה **1.0.0**, שפורסמה ב-2026-08-11. הפקודות `uv tool install claude-bootstrap`, `pipx install claude-bootstrap`, `pip install claude-bootstrap` והסקריפט [`install.sh`](install.sh) מתקינים את הגרסה הזאת, בלי התיקון. גם `main` מדווח `v1.0.0`, כי לא פורסמה גרסה חדשה יותר.
 
----
+נדרש **Python 3.11 ומעלה**.
 
 ## התחלה מהירה
 
 ```bash
-# 1. (optional) see what kind of project this is — read-only
+# 1. (לא חובה) לראות את הסימנים בפרויקט; לא כותב דבר
 claude-bootstrap detect
 
-# 2. scaffold: detect → rationale → plan → confirm → emit
+# 2. ריאיון, תוכנית, אישור, התקנה
 claude-bootstrap init --profile data-science
 
-# 3. health-check the install (13 checks)
+# 3. בדיקת ההתקנה (13 בדיקות)
 claude-bootstrap doctor
 
-# changed your mind? reverse the whole emit (keeps files you edited)
+# התחרטתם? מסיר את מה שהותקן, שומר את מה שערכתם
 claude-bootstrap uninstall
 ```
 
-> [!TIP]
-> `claude-bootstrap init --check` מדפיס את תוכנית הפעולה המלאה ולא כותב דבר — הדרך הבטוחה ביותר לתצוגה מקדימה.
-
----
+`claude-bootstrap init --check` מציג אילו קבצים ייווצרו, ולא כותב דבר בפרויקט. המניפסט הוא הקובץ היחיד שחסר ברשימה.
 
 ## פרופילים
 
-ריפו עם stack יחיד מקבל פרופיל אחד; **מונוריפו מקבל את האיחוד של כל ה-code stacks שזוהו**. הוספת פרופיל אינה דורשת נגיעה באחרים. כל אחד מצרף skills עם מקור פר-skill ב-`NOTICE.md` שלו.
+מאגר עם טכנולוגיה אחת מקבל פרופיל אחד. כשהזיהוי מוצא שני פרופילים או יותר ב**מונוריפו**, הפקודה `init` מתקינה את האיחוד שלהם; הזיהוי אינו סורק את כל התיקיות. כל פרופיל שכולל סקילים מפרט את המקור של כל אחד בקובץ `NOTICE.md` שלו.
 
-| פרופיל | Skills מצורפים | מקור |
+| פרופיל | סקילים | מקור |
 |---|---|---|
-| `universal-software` | 5 | — (מקוריים, MIT) |
+| `universal-software` | 5 | נכתבו כאן, MIT |
 | `academic` | 3 | `K-Dense-AI/scientific-agent-skills` (MIT) |
 | `data-science` | 6 | `alirezarezvani/claude-skills` (MIT) |
-| `frontend` | 7 | `anthropics/skills` (Apache-2.0) + `alirezarezvani/claude-skills` (MIT) |
+| `frontend` | 7 | 3 `anthropics/skills` (Apache-2.0) + 4 `alirezarezvani/claude-skills` (MIT) |
 | `devops` | 5 | `alirezarezvani/claude-skills` (MIT) |
 | `backend` | 4 | `alirezarezvani/claude-skills` (MIT) |
 
-`detect` סורק אותות מערכת-קבצים (`*.tex` → academic, `torch`/`tensorflow` בתלויות → data-science, `package.json`+`tsconfig` → frontend, web framework → backend, `*.tf`/`Chart.yaml` → devops). **מונוריפו** עם כמה stacks בתת-פרויקטים (למשל `frontend/` + `backend/`) פולט **איחוד** ב-`.claude/` שורשי יחיד — הרשאות מאוחדות + כל ה-skills + `rules/<stack>.md` תחומי-נתיב — ובנוסף `<subdir>/CLAUDE.md` דק לכל תת-פרויקט. `academic` נשאר בלעדי (ריפו שלם). פרטים: [`docs/05-profiles.md`](docs/05-profiles.md).
+הפקודה `detect` קוראת שמות קבצים ותלויות: `*.tex` מצביע על academic, `torch` או `tensorflow` על data-science, `package.json` עם `tsconfig` על frontend, מסגרת ווב על backend, ו-`*.tf` או `Chart.yaml` על devops. במונוריפו עם `frontend/` ו-`backend/`, למשל, הפקודה `init` כותבת `.claude/` אחד בשורש, עם ההרשאות, הסקילים והכללים של שניהם, ו-`CLAUDE.md` קצר בכל אחת מהתיקיות האלה. הזיהוי אינו משלב את `academic` עם פרופילים אחרים. פרטים ב-[`docs/05-profiles.md`](docs/05-profiles.md) (באנגלית).
 
-<div align="center"><img src="docs/assets/detect.gif" alt="claude-bootstrap detect across four project types" width="640"></div>
-
----
+<div align="center"><img src="docs/assets/detect.gif" alt="claude-bootstrap detect על ארבעה סוגי פרויקטים" width="640"></div>
 
 ## מה מותקן
 
-```
+```text
 your-project/
-├── CLAUDE.md                      # project instructions (≤60-line policy)
-├── PROJECT-STATE.md               # curated state (you edit; not Claude's auto-memory)
-├── .gitignore                     # soft-merged with yours
+├── CLAUDE.md                      # הוראות הפרויקט
+├── PROJECT-STATE.md               # מצב הפרויקט, שאתם מעדכנים
+├── .gitignore                     # השורות שלכם, ועוד התבניות החסרות
 └── .claude/
-    ├── settings.json              # permissions allow/deny + env (profile-merged)
-    ├── skills/<name>/             # curated, license-audited skills
-    ├── rules/<name>.md            # path-scoped rules
-    └── .bootstrap-manifest.json   # records the emit so `uninstall` reverses it safely
+    ├── settings.json              # הרשאות וחסימות
+    ├── skills/<name>/             # הסקילים של הפרופיל
+    ├── rules/<name>.md            # כללים לפי נתיב, אם יש בפרופיל
+    └── .bootstrap-manifest.json   # מה שהותקן, עבור `uninstall`
 ```
 
-כל הקבצים הם **יצירה-בלבד**: הרצה חוזרת לא תדרוס את העריכות שלך; `update` כותב `<file>.new` לבדיקה. **אלה רק קבצים — גזום בחופשיות.**
-
----
+זהו הגרעין. ההתקנה כותבת גם `.mcp.json.example`, דוגמאות `CLAUDE.md` בתיקיות משנה, ובחלק מהפרופילים גם סוכנים.
 
 ## הפצה
 
-מעבר ל-CLI, כל פרופיל נבחר נארז גם כ-**Claude Code plugin** דרך [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json) — כך שאפשר למשוך את החבילות עם `/plugin install`.
-
----
+כל פרופיל הוא גם **תוסף של Claude Code**, שרשום ב-[`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json), ולכן אפשר להתקין את הסקילים שלו עם `/plugin install` ולהפעיל אותם ב-`/plugin`.
 
 ## תיעוד
 
-מאורגן לפי כוונה — התחל היכן שהצורך שלך נמצא. אינדקס מלא: [`docs/`](docs/).
+האינדקס המלא, באנגלית: [`docs/`](docs/).
 
-| אתה רוצה… | קרא |
+| אתם רוצים… | קראו |
 |---|---|
-| להבין את הארכיטקטורה והזרימה | [`00-overview`](docs/00-overview.md) · [`06-bootstrap-flow`](docs/06-bootstrap-flow.md) |
-| להתאים למפרט הנוכחי של Claude Code | [`01-canonical-anthropic`](docs/01-canonical-anthropic.md) · [`02-state-of-the-art`](docs/02-state-of-the-art.md) |
+| להבין את הארכיטקטורה ואת התהליך | [`00-overview`](docs/00-overview.md) · [`06-bootstrap-flow`](docs/06-bootstrap-flow.md) |
+| להשוות למפרט של Claude Code | [`01-canonical-anthropic`](docs/01-canonical-anthropic.md) · [`02-state-of-the-art`](docs/02-state-of-the-art.md) |
 | להימנע מטעויות נפוצות | [`03-anti-patterns`](docs/03-anti-patterns.md) |
-| לעבוד עם skills ופרופילים | [`04-skills-curated`](docs/04-skills-curated.md) · [`05-profiles`](docs/05-profiles.md) |
-| לחפש מונח / להיחלץ מתקיעה | [`07-glossary`](docs/07-glossary.md) · [`08-faq`](docs/08-faq.md) |
-
----
+| לעבוד עם סקילים ופרופילים | [`04-skills-curated`](docs/04-skills-curated.md) · [`05-profiles`](docs/05-profiles.md) |
+| לחפש מונח או לפתור בעיה | [`07-glossary`](docs/07-glossary.md) · [`08-faq`](docs/08-faq.md) |
 
 ## תרומה
 
-Issues ו-PRs מתקבלים בברכה. הגדרת הפיתוח היא פקודה אחת (`uv sync`), commits עוקבים אחר [Conventional Commits](https://www.conventionalcommits.org), והכול מגודר על ידי `pytest` + `pre-commit`. ראה [`CONTRIBUTING.md`](CONTRIBUTING.md) ואת [`CODE_OF_CONDUCT.md`](.github/CODE_OF_CONDUCT.md).
-
----
+אפשר לפתוח issues ו-pull requests. הריצו `uv sync --extra dev` כדי להכין את הסביבה, ואת `uv run python -m pytest` ו-`uv run pre-commit run --all-files` לפני השליחה. הקומיטים כתובים לפי [Conventional Commits](https://www.conventionalcommits.org). ראו את [`CONTRIBUTING.md`](CONTRIBUTING.md) ואת [`CODE_OF_CONDUCT.md`](.github/CODE_OF_CONDUCT.md).
 
 ## רישיון
 
-[MIT](LICENSE) © Carlos Ulisses Flores. Skills של צד שלישי המצורפים שומרים על רישיונות המקור שלהם (MIT או Apache-2.0) — ראה את `NOTICE.md` של כל פרופיל ואת `LICENSE.txt` הנשלח בתוך כל ספריית skill. ה-skills המקוריים ב-`universal-software` הם MIT תחת הרישיון של הפרויקט עצמו. נבנה שכבה אחת מעל [`superpowers`](https://github.com/obra/superpowers); מצהיר על התלות, לעולם לא משכפל אותה.
+[MIT](LICENSE) © [Carlos Ulisses Flores](https://ulissesflores.com). הסקילים שהועתקו ממאגרים אחרים שומרים על הרישיונות שלהם, MIT או Apache-2.0: ראו את `NOTICE.md` של כל פרופיל ואת `LICENSE.txt` של כל סקיל. הסקילים של `universal-software` הם ברישיון MIT. הכלי עובד עם [`superpowers`](https://github.com/obra/superpowers) אם הוא מותקן אצלכם. אף פרופיל אינו כולל את הסקילים שלו; `claude-bootstrap skill add NAME` יכולה להביא אותם משם.
 
 </div>

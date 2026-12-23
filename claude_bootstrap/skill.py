@@ -94,15 +94,53 @@ def cmd_show(args: argparse.Namespace) -> int:
     return 0
 
 
+def _same_tree(a: Path, b: Path) -> bool:
+    """Tell whether two directories hold the same entries: files, modes, links and folders."""
+
+    def entry(p: Path) -> tuple:
+        if p.is_symlink():
+            return ("link", str(p.readlink()))
+        if p.is_dir():
+            return ("dir",)
+        return ("file", p.stat().st_mode & 0o111, p.read_bytes())
+
+    def read(root: Path) -> dict:
+        return {p.relative_to(root): entry(p) for p in root.rglob("*")}
+
+    return read(a) == read(b)
+
+
+def _clear_for(src: Path, dst: Path) -> None:
+    """Make room at dst; a copy that differs from src may hold user edits, so it is moved aside.
+
+    The backup lives outside `skills/`, where Claude Code would load it as a second skill.
+    """
+    if not dst.exists():
+        return
+    if not dst.is_symlink() and _same_tree(src, dst):
+        shutil.rmtree(dst)
+        return
+    root = dst.parent.parent / "skill-backups"
+    n = 1
+    while (backup := root / f"{dst.name}-{n}").exists() or backup.is_symlink():
+        n += 1
+    root.mkdir(parents=True, exist_ok=True)
+    shutil.move(dst, backup)
+    sys.stderr.write(f"NOTE: the previous {dst.name} differed and was moved to {backup}\n")
+
+
 def install_local(skill: dict, target: Path, force: bool) -> str:
     src_path = REPO_ROOT / skill["source"]["path"]
     if not src_path.is_dir():
         return f"source-missing: {src_path}"
     dst = target / ".claude" / "skills" / skill["name"]
+    src_real, dst_real = src_path.resolve(), dst.resolve()
+    if src_real.is_relative_to(dst_real) or dst_real.is_relative_to(src_real):
+        return f"source-overlaps-destination: {src_path}"
     if dst.exists():
         if not force:
             return "exists-skipped"
-        shutil.rmtree(dst)
+        _clear_for(src_path, dst)
     try:
         shutil.copytree(src_path, dst, symlinks=True)
     except OSError as e:
@@ -137,8 +175,7 @@ def install_github(skill: dict, target: Path, force: bool) -> str:
             return f"subpath-missing: {subpath}"
 
         # Only delete dst AFTER clone succeeds — preserves user state on failure.
-        if dst.exists():
-            shutil.rmtree(dst)
+        _clear_for(src_in_clone, dst)
         dst.parent.mkdir(parents=True, exist_ok=True)
         try:
             shutil.copytree(src_in_clone, dst, symlinks=True)
@@ -182,6 +219,9 @@ def cmd_add(args: argparse.Namespace) -> int:
 def cmd_remove(args: argparse.Namespace) -> int:
     target = Path(args.target).resolve()
     dst = target / ".claude" / "skills" / args.name
+    if args.name in ("", ".", "..") or Path(args.name).name != args.name:
+        sys.stderr.write(f"ERROR: not a skill name: {args.name!r}\n")
+        return 1
     if not dst.exists():
         sys.stderr.write(f"ERROR: skill not installed at {dst}\n")
         return 1

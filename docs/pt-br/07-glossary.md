@@ -67,7 +67,7 @@ Princípio arquitetural: lógica do bootstrap é genérica; especialização viv
 ## Termos do ecossistema
 
 ### Superpowers
-Framework de skills + commands + methodology criado por @obra (https://github.com/obra/superpowers). ~270k stars (medido em 2026-08-10). Lingua franca cross-tool (Cursor, Codex, Gemini, Claude Code). `claude-bootstrap` declara dependência de `superpowers`, **não** embarca cópia. Se ausente em `~/.claude/superpowers/`, oferece `git clone`.
+Framework de skills + commands + methodology criado por @obra (https://github.com/obra/superpowers). ~270k stars (medido em 2026-08-10). Lingua franca cross-tool (Cursor, Codex, Gemini, Claude Code). `claude-bootstrap` detecta se o `superpowers` está instalado e **não** embarca cópia.
 
 ### Agentic-stack
 Conjunto de convenções que parte dos usuários de Claude Code implementa em `~/.agent/`: memória episódica/semântica, dream cycle, review queue, host-agent CLI tools (Python), documentado no `AGENTS.md` do próprio diretório. No `claude-bootstrap` é uma **flag de interop detectada** (`agentic_stack_interop`) e não um profile: o `detect` acha `~/.agent/` (ou `.agent/`) e o `CLAUDE.md` emitido aponta pro stack em vez de duplicá-lo.

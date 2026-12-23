@@ -23,6 +23,7 @@ Scope: verify compares `SKILL.md` only; --sync mirrors the whole text tree.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import shutil
@@ -239,6 +240,11 @@ def do_sync() -> int:
     return 0
 
 
+# Bundled files changed on purpose, pinned by the hash of the edited file: any further edit fails.
+# api-design-reviewer: an example UUID became a placeholder, to pass the secret scan.
+KNOWN_EDITS = {"2bf04272164b797d14039bf842f7b5af8f9dcc84b5b98746d31f059d7620aa85"}
+
+
 def do_verify() -> int:
     pins = load_pins()
     results: list[tuple[str, str, str, str]] = []
@@ -263,6 +269,8 @@ def do_verify() -> int:
             v = "EXACT"
         elif norm(body) == norm(bd):
             v = "WS-ONLY"
+        elif hashlib.sha256(bundled.read_bytes()).hexdigest() in KNOWN_EDITS:
+            v = "EDITED"
         else:
             u, b = norm(body), norm(bd)
             nd = sum(1 for a, c in zip(u, b, strict=False) if a != c) + abs(len(u) - len(b))
@@ -277,7 +285,7 @@ def do_verify() -> int:
         print(f"{profile:<13} {skill:<26} {verdict:<14} {src}")
     print("-" * 78)
     print("totals:", ", ".join(f"{k}={v}" for k, v in sorted(counts.items())), f"| {len(results)} skills")
-    return 0 if all(r[2].startswith(("EXACT", "WS-ONLY", "FIRST-PARTY")) for r in results) else 1
+    return 0 if all(r[2].startswith(("EXACT", "WS-ONLY", "EDITED", "FIRST-PARTY")) for r in results) else 1
 
 
 def main() -> int:

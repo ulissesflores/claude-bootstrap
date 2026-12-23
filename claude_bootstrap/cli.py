@@ -92,8 +92,7 @@ def _render_prune_footer() -> str:
     an elaborate .claude/ tree doesn't read as an opaque framework.
     """
     return (
-        "What was written is just files under .claude/ (plus root CLAUDE.md and "
-        "PROJECT-STATE.md).\nRead, edit, or remove any of it — nothing is hidden or "
+        "The list above shows each file and what was done with it, in .claude/ and outside it.\nRead, edit, or remove any of it — nothing is hidden or "
         "required; the profile is a starting point, not a framework.\n"
         "  - Preview a run without writing:  claude-bootstrap init --check\n"
         "  - Remove a single skill:          claude-bootstrap skill remove <name>\n"

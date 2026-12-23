@@ -2,7 +2,7 @@
   "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
   "@type": "SoftwareSourceCode",
   "name": "claude-bootstrap — opinionated Claude Code project scaffolder",
-  "description": "A Python CLI that scaffolds Claude Code projects from the detected project type. It emits a layered CLAUDE.md, a .claude/settings.json permission baseline, curated MIT-licensed skill bundles per profile (universal-software, frontend, backend, data-science, devops, academic) and hierarchical subdirectory CLAUDE.md examples. It sits above obra/superpowers (declares a dependency, does not duplicate primitives). Detection-first, profile-based, idempotent.",
+  "description": "A Python CLI that scaffolds Claude Code projects from the detected project type. It emits a layered CLAUDE.md, a .claude/settings.json permission baseline, curated skill bundles per profile, under MIT or Apache-2.0 (universal-software, frontend, backend, data-science, devops, academic) and hierarchical subdirectory CLAUDE.md examples. It works with obra/superpowers when that is installed; no bundle includes its skills.",
   "identifier": "https://doi.org/10.5281/zenodo.21894809",
   "codeRepository": "https://github.com/ulissesflores/claude-bootstrap",
   "license": "https://spdx.org/licenses/MIT",

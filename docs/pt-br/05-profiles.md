@@ -98,9 +98,11 @@ Pontos do ciclo (todos verificáveis em `claude_bootstrap/cli.py`):
   (`install --check`) e pedem `[y/N]` antes de escrever. Pulado por `--check`,
   `--non-interactive` (CI) e `--yes`.
 - **Manifesto (A5)**: cada write grava `.claude/.bootstrap-manifest.json`
-  (sha256 por arquivo + linhas geridas do `.gitignore`), determinístico.
+  (sha256 por arquivo + o texto exato acrescentado ao `.gitignore`), determinístico. Arquivo
+  que já estava lá, idêntico ao nosso, é do usuário e não é registrado.
 - **Uninstall (A5)**: `claude-bootstrap uninstall` lê o manifesto, remove só os
-  arquivos cujo hash ainda bate, **mantém os editados** e reverte o `.gitignore`.
+  arquivos cujo hash ainda bate, **mantém os editados** e tira o próprio bloco
+  do `.gitignore`, se o bloco estiver intacto.
 
 O fluxo completo está detalhado em `06-bootstrap-flow.md`.
 
@@ -216,10 +218,14 @@ Para referência do schema de permissões, ver `01-canonical-anthropic.md` §2 (
 
 Todo profile que embarca skills tem um `NOTICE.md` com proveniência por skill,
 licença e — para conteúdo de terceiro — o commit upstream pinado. O bundle é
-content-verified por `scripts/verify-skill-provenance.py`: **30 skills, 0 DIFFERS**,
-divididas em 17 EXACT + 8 WS-ONLY (diferença só de whitespace) + 5 FIRST-PARTY.
+content-verified por `scripts/verify-skill-provenance.py`: **30 skills**,
+divididas em 16 EXACT + 8 WS-ONLY (diferença só de whitespace) + 1 EDITED + 5 FIRST-PARTY.
+A comparação cobre o `SKILL.md` de cada skill, não os outros arquivos dela.
 
-Leia esses três veredictos como forças de evidência diferentes, não como um só. EXACT
+EDITED é a `api-design-reviewer`: um UUID de exemplo virou um marcador para passar na
+varredura de segredos. O script fixa o hash do arquivo editado; qualquer outra mudança nele falha.
+
+Leia esses veredictos como forças de evidência diferentes, não como um só. EXACT
 e WS-ONLY são comparação byte a byte contra um commit upstream específico. FIRST-PARTY
 só afirma que o `SKILL.md` existe, porque skill escrita aqui não tem upstream contra o
 que comparar — inerente à classe, não lacuna da ferramenta.
