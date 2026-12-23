@@ -8,7 +8,7 @@
 
 ## 1. What it is
 
-`claude-bootstrap` is a **universal bootstrap framework for Claude Code projects**. Its positioning is explicit: it is a **layer above [`superpowers`](https://github.com/obra/superpowers)** (~270k stars, measured 2026-08-10; a cross-tool lingua franca). It does not compete with it — it declares a dependency on it. The project is a hybrid of:
+`claude-bootstrap` is a **universal bootstrap framework for Claude Code projects**. Its positioning is explicit: it is a **layer above [`superpowers`](https://github.com/obra/superpowers)** (~270k stars, measured 2026-08-10; a cross-tool lingua franca). It does not compete with it — it detects whether it is installed and does not bundle a copy. The project is a hybrid of:
 
 - **Human-readable docs** (`docs/`) explaining the *why* behind each choice, with source URLs
 - **An idempotent Python engine** (the `claude_bootstrap/` package, with `bin/bootstrap.sh` as a thin shell wrapper) automating the *how*
@@ -97,7 +97,7 @@ flow is in [`06-bootstrap-flow.md`](06-bootstrap-flow.md) §2.
 | `*.tex`; or `*.bib`/`*.csl` with no code project | profile `academic` |
 | `.claude/` already present | update mode, customisations preserved |
 | `~/.agent/` referenced | enables agentic-stack interop |
-| `superpowers` under `~/.claude/skills/` | dependency satisfied |
+| `superpowers` under `~/.claude/skills/` | reported as available |
 
 Only `backend` is missing from that summary, because it needs a web-framework
 marker rather than a file signature. The authoritative table — full priority
@@ -113,7 +113,7 @@ deliberately does not restate the numbers.
 2. **Detective before prescriptive** — `detect.py` scans before `interview.py` asks
 3. **Profile-based, not monolithic** — adding a new profile is zero-touch for existing ones
 4. **Document the why** — `docs/` cites sources with URLs
-5. **Compatible with superpowers** — declares a dependency, does not duplicate primitives
+5. **Compatible with superpowers** — detects it, does not duplicate primitives
 6. **Zero hallucinated references** — every recommendation carries a verifiable source URL
 7. **CLAUDE.md ≤ 60 lines where possible (~140-150 max)** — beyond that, split into `.claude/rules/<scope>*.md` (path-scoped, the Anthropic Q2/2026 pattern)
 

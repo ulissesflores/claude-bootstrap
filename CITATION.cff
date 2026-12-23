@@ -4,10 +4,9 @@ title: "claude-bootstrap — opinionated Claude Code project scaffolder"
 abstract: >-
   A Python CLI that scaffolds Claude Code projects from detected project type. It
   emits a layered CLAUDE.md, a .claude/settings.json permission baseline, curated
-  MIT-licensed skill bundles per profile (universal-software, frontend, backend,
-  data-science, devops, academic), and hierarchical subdirectory CLAUDE.md examples. Positioned
-  above obra/superpowers (declares a dependency, does not duplicate primitives).
-  Detection-first, profile-based, idempotent.
+  skill bundles per profile, under MIT or Apache-2.0 (universal-software, frontend, backend,
+  data-science, devops, academic), and hierarchical subdirectory CLAUDE.md examples.
+  It works with obra/superpowers when that is installed; no bundle includes its skills.
 type: software
 authors:
   - family-names: Flores
@@ -39,6 +38,9 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.21894810"
     description: "Versioned DOI (Zenodo) for v1.0.0-rc1, the first deposited version"
+  - type: doi
+    value: "10.5281/zenodo.21894824"
+    description: "Versioned DOI (Zenodo) for v1.0.0"
   - type: url
     value: "https://github.com/ulissesflores/claude-bootstrap"
     description: "Software source repository"
@@ -68,7 +70,7 @@ references:
     authors:
       - name: "obra"
     url: "https://github.com/obra/superpowers"
-    notes: "The framework claude-bootstrap layers above; declared as a dependency, never duplicated."
+    notes: "Used when installed; no bundle includes its skills."
   - type: website
     title: "Diataxis — a systematic framework for technical documentation"
     authors:

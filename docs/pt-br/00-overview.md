@@ -8,7 +8,7 @@
 
 ## 1. O que é
 
-`claude-bootstrap` é um **framework universal de bootstrap para projetos Claude Code**. Posicionamento explícito: **camada acima de [`superpowers`](https://github.com/obra/superpowers)** (~270k stars, medido em 2026-08-10; lingua franca cross-tool). Não compete; declara dependência. Híbrido entre:
+`claude-bootstrap` é um **framework universal de bootstrap para projetos Claude Code**. Posicionamento explícito: **camada acima de [`superpowers`](https://github.com/obra/superpowers)** (~270k stars, medido em 2026-08-10; lingua franca cross-tool). Não compete: detecta se está instalado e não embarca cópia. Híbrido entre:
 
 - **Doc humano-legível** (`docs/`) explicando o porquê de cada escolha com URLs fonte
 - **Engine Python idempotente** (o pacote `claude_bootstrap/`, com `bin/bootstrap.sh` como wrapper shell fino) que automatiza o como
@@ -97,7 +97,7 @@ Fluxo detalhado em [`06-bootstrap-flow.md`](06-bootstrap-flow.md) §2.
 | `*.tex`; ou `*.bib`/`*.csl` sem projeto de código | profile `academic` |
 | `.claude/` já existe | modo update, preserva customizações |
 | `~/.agent/` referenciado | habilita interop com agentic-stack |
-| `superpowers` em `~/.claude/skills/` | dependência satisfeita |
+| `superpowers` em `~/.claude/skills/` | informado como disponível |
 
 Só o `backend` fica de fora desse resumo, porque ele depende de um marker de
 web-framework em vez de assinatura de arquivo. A tabela autoritativa — ordem de
@@ -113,7 +113,7 @@ não repete os números.
 2. **Detectivo antes de prescritivo** — `detect.py` escaneia antes de `interview.py` perguntar
 3. **Profile-based, não monolítico** — adicionar profile novo é zero-touch nos profiles existentes
 4. **Documenta o porquê** — `docs/` cita fontes com URL
-5. **Compatível com superpowers** — declara dependência, não duplica primitivas
+5. **Compatível com superpowers** — detecta, não duplica primitivas
 6. **Zero alucinação em refs** — toda recomendação tem URL fonte validável
 7. **CLAUDE.md ≤ 60 linhas quando possível (~140-150 máx)** — se passar, quebrar em `.claude/rules/<scope>*.md` (path-scoped, padrão Anthropic Q2/2026)
 

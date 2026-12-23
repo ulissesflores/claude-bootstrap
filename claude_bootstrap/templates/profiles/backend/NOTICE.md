@@ -17,7 +17,9 @@
 
 - **alirezarezvani skills** are MIT-licensed at the repository level (`LICENSE` in repo root:
   "MIT License, Copyright (c) 2025 Alireza Rezvani"). We bundle the skill subtree (SKILL.md +
-  references/scripts/assets) verbatim and add this NOTICE.md as the attribution. The MIT license
+  references/scripts/assets), with three local edits: an example UUID in
+  `api-design-reviewer/SKILL.md` is now a placeholder, and `migration_planner.py` and
+  `rollback_generator.py` in `migration-architect/scripts/` use SHA-256 instead of MD5. We add this NOTICE.md as the attribution. The MIT license
   requires the copyright and permission notice to travel with every copy, so the full text ships as
   `LICENSE.txt` **inside each skill directory** — a profile-level NOTICE alone would not reach the
   user's tree, since `init` copies `skills/<name>/**` only.

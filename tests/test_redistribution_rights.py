@@ -139,9 +139,10 @@ def test_advertised_skill_counts_match_disk():
 
     # Badge on every README variant (translations rot first — they are updated by hand).
     for readme in sorted(REPO_ROOT.glob("README*.md")):
-        for found in re.findall(r"skills-(\d+)%20provenance", readme.read_text()):
-            if int(found) != total:
-                wrong.append(f"{readme.name} badge says {found}, disk has {total}")
+        found = re.findall(r"skills-(\d+)%20pinned%20%C2%B7%20(\d+)%20first--party", readme.read_text())
+        own = per_profile["universal-software"]
+        if found != [(str(total - own), str(own))]:
+            wrong.append(f"{readme.name} badge says {found}, disk has {total - own} + {own}")
 
     agents = REPO_ROOT / "AGENTS.md"
     if agents.is_file():

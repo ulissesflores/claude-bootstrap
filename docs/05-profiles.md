@@ -98,10 +98,11 @@ Properties of the cycle, all verifiable in `claude_bootstrap/cli.py`:
   (`install --check`) and ask `[y/N]` before writing anything. Skipped by
   `--check`, `--non-interactive` (CI) and `--yes`.
 - **Manifest (A5)**: every write records `.claude/.bootstrap-manifest.json`
-  (sha256 per file + the managed `.gitignore` lines), deterministically.
+  (sha256 per file + the exact text added to `.gitignore`), deterministically. A file
+  that was already there, identical to ours, is the user's and is not recorded.
 - **Uninstall (A5)**: `claude-bootstrap uninstall` reads the manifest, removes
-  only files whose hash still matches, **keeps the edited ones** and reverts the
-  `.gitignore`.
+  only files whose hash still matches, **keeps the edited ones** and takes its own
+  block out of `.gitignore`, if the block is intact.
 
 The full flow is detailed in `06-bootstrap-flow.md`.
 
@@ -156,7 +157,7 @@ Beyond the profile assets, `install.main()` renders `CLAUDE.md`,
 `PROJECT-STATE.md` and `.claude/settings.json` (with `settings_overrides`
 applied — see §5) and soft-merges the `.gitignore`. At the end of a real write it
 records the **manifest** `.claude/.bootstrap-manifest.json` (sha256 of every
-emitted file + the managed `.gitignore` lines), which `uninstall` consumes.
+emitted file + the text added to `.gitignore`), which `uninstall` consumes.
 
 **Idempotence**: create-only semantics (in `install_create_only()`) guarantee that re-running without `--force` never overwrites the user's edits. Per-file status is one of `created`, `exists-skipped`, `overwritten`, `unchanged`, `diverged (.new)` (in `--update` mode), or the `would-*` equivalents under `--check`. The manifest is deterministic, so re-running with the same vars reports every file as `unchanged`.
 
@@ -217,17 +218,22 @@ For the permission schema itself, see `01-canonical-anthropic.md` §2 (Skills st
 
 Every profile that bundles skills carries a `NOTICE.md` with per-skill provenance,
 licence, and — for third-party content — the pinned upstream commit. The bundle is
-content-verified by `scripts/verify-skill-provenance.py`: **30 skills, 0 DIFFERS**,
-split 17 EXACT + 8 WS-ONLY (whitespace-only difference) + 5 FIRST-PARTY.
+content-verified by `scripts/verify-skill-provenance.py`: **30 skills**,
+split 16 EXACT + 8 WS-ONLY (whitespace-only difference) + 1 EDITED + 5 FIRST-PARTY. The
+comparison covers each `SKILL.md`, not the other files of the skill.
 
-Read those three verdicts as different strengths of evidence, not as one. EXACT and
+EDITED is `api-design-reviewer`: an example UUID became a placeholder to pass the secret
+scan. The script pins the hash of the edited file, so any other change to it fails.
+
+Read these verdicts as different strengths of evidence, not as one. EXACT and
 WS-ONLY are byte comparisons against a specific upstream commit. FIRST-PARTY only
 asserts that the `SKILL.md` exists, because a skill authored here has no upstream to
 compare against — inherent to the class, not a gap in the tool.
 
 A pinned commit is a fixed point, so upstreams do move past it; that is what the pin
 is for. `verify-skill-provenance.py --check-currency` reports which pins have fallen
-behind upstream `HEAD`, and `.github/workflows/skill-drift.yml` runs the check weekly.
+behind upstream `HEAD`, and is run by hand; `.github/workflows/skill-drift.yml` repeats the comparison
+against the pins every week.
 A `STALE` verdict there means "upstream advanced", never "the bundled content
 changed" — bundled content is what the byte comparison above covers.
 

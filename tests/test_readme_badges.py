@@ -36,7 +36,7 @@ def test_tests_badge_matches_the_collected_suite():
     total = collected_test_count()
     wrong = []
     for readme in sorted(REPO_ROOT.glob("README*.md")):
-        for found in re.findall(r"badge/tests-(\d+)%2F(\d+)", readme.read_text()):
-            if int(found[0]) != total or int(found[1]) != total:
-                wrong.append(f"{readme.name} badge says {found[0]}/{found[1]}, suite has {total}")
+        found = re.findall(r"badge/tests-(\d+)%20collected", readme.read_text())
+        if found != [str(total)]:
+            wrong.append(f"{readme.name} badge says {found}, suite has {total}")
     assert not wrong, "; ".join(wrong)
