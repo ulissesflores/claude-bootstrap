@@ -357,6 +357,9 @@ Aplica-se a `CLAUDE.md`, `PROJECT-STATE.md`, `.claude/settings.json`.
 | Arquivo existe, conteúdo igual | `unchanged` | `unchanged` | `unchanged` |
 | Arquivo existe, conteúdo diferente | `exists-skipped` | `overwritten` | `diverged (.new)` |
 
+Sob `update`, um `.new` de um update anterior só é substituído se ninguém o editou; o editado
+fica, com status `diverged (.new kept)`.
+
 ### soft-merge (`.gitignore`)
 
 Lê o `.gitignore` existente e adiciona apenas as linhas do template que ainda não estão presentes
@@ -368,11 +371,16 @@ Lê o `.gitignore` existente e adiciona apenas as linhas do template que ainda n
 | Todas as linhas já presentes | `unchanged` |
 | Linhas novas a adicionar | `merged (N lines)` |
 
+O manifesto registra o texto exato acrescentado. O `uninstall` remove esse texto enquanto ele
+estiver intacto e deixa todas as outras linhas; bloco editado pelo usuário fica. O
+arquivo só é apagado se a instalação o criou e nada mais sobrou nele. Um manifesto gravado pela 1.0.0
+não tem esse registro, então as linhas dele ficam: tire à mão as que ela acrescentou, se quiser. Só há
+marca acima delas quando o arquivo já existia.
+
 ### Evidência de idempotência
 
-`tests/test_install.py` roda `init` duas vezes no mesmo diretório e exige que a segunda passada
-reporte todos os arquivos como `unchanged` — bytes idênticos entre os templates do repositório e os
-arquivos já presentes.
+`tests/test_install.py` roda `init` duas vezes no mesmo diretório e confere que os
+arquivos principais ficam como estavam e que o manifesto é idêntico, byte a byte, depois da segunda.
 
 ---
 

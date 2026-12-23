@@ -3,7 +3,7 @@
 
 Reads target/.claude/.bootstrap-manifest.json. Removes files whose current
 sha256 still matches what we emitted; user-modified files are kept and reported.
-Reverts the .gitignore lines we manage, then removes the manifest itself and any
+Takes back the .gitignore block install wrote, then removes the manifest itself and any
 directories we emptied. Safe by construction: nothing whose content diverged
 from the manifest is ever deleted.
 """
@@ -16,7 +16,7 @@ import json
 import sys
 from pathlib import Path
 
-from .install import GITIGNORE_MARKER, MANIFEST_REL
+from .install import MANIFEST_REL, inside_without_links
 
 
 def _sha256(path: Path) -> str:
@@ -29,7 +29,9 @@ def plan_files(target: Path, manifest: dict) -> list[tuple[str, str]]:
     for entry in manifest.get("files") or []:
         rel = entry["path"]
         p = target / rel
-        if not p.exists():
+        if not inside_without_links(target, rel):
+            results.append((rel, "modified-kept"))
+        elif not p.exists():
             results.append((rel, "missing"))
         elif _sha256(p) == entry.get("sha256"):
             results.append((rel, "remove"))
@@ -38,49 +40,44 @@ def plan_files(target: Path, manifest: dict) -> list[tuple[str, str]]:
     return results
 
 
-def revert_gitignore(target: Path, managed: list[str], *, check: bool) -> str:
-    """Strip our marker + managed lines from .gitignore.
+def revert_gitignore(target: Path, manifest: dict, *, check: bool) -> str:
+    """Take back the text install wrote in .gitignore, and nothing else.
 
-    If only comments/blank lines remain afterwards, the file was wholly ours →
-    remove it. If the user has real (non-comment) entries, keep the file. User
-    entries are never deleted.
+    Each recorded block is removed only while it is intact, byte for byte; the lines around it
+    are the user's. A block somebody edited stays, as an edited file does. The file is deleted
+    only when install created it and nothing else is left in it.
     """
     gi = target / ".gitignore"
     if not gi.exists():
         return "absent"
+    if not inside_without_links(target, ".gitignore"):
+        return "modified-kept"
+    if "gitignore_blocks" not in manifest:
+        return "kept (this manifest does not say which lines install wrote)"
     # Work in BYTES so we never translate the user's line endings (CRLF) — fire-test Bug 6c.
-    data = gi.read_bytes()
-    marker = GITIGNORE_MARKER.encode()
-    idx = data.find(marker)
-    if idx != -1:
-        # Soft-merge case: our block is the marker onward, preceded by exactly one separator
-        # "\n" that install always adds. Byte-restore the user's original (everything before)
-        # by dropping that one newline — never strip by managed-set (would delete the user's
-        # overlapping entries) and never normalize EOL/blanks. (fire-test Bug 6 / 6b / 6c)
-        before = data[:idx]
-        if before.endswith(b"\n"):
-            before = before[:-1]
-        removed = data[idx:].rstrip(b"\n").count(b"\n") + 1
-        if check:
-            return (
-                f"would-revert ({removed} lines)"
-                if before.strip()
-                else f"would-remove-file ({removed} lines)"
-            )
-        if not before.strip():
+    data = rest = gi.read_bytes()
+    blocks = [block.encode() for block in manifest["gitignore_blocks"]]
+    for block in blocks:
+        before, found, after = rest.partition(block)
+        whole_lines = block.startswith(b"\n") or not before or before.endswith(b"\n")
+        if not found or not whole_lines or data.count(block) > blocks.count(block):
+            continue  # edited, or one copy too many to tell which is ours
+        if before and after and not before.endswith(b"\n"):
+            before += b"\n"  # the block opened with this newline: keep two user lines apart
+        rest = before + after
+    if rest == data:
+        return "modified-kept" if blocks else "unchanged"
+    removed = data.count(b"\n") - rest.count(b"\n")
+    whole = manifest.get("gitignore_created", False) and not rest
+    if not check:
+        if whole:
             gi.unlink()
-            return f"removed ({removed} lines)"
-        gi.write_bytes(before)
-        return f"reverted ({removed} lines)"
-    # No marker: the file was created wholesale by us iff its real lines ⊆ managed.
-    managed_set = {m.strip() for m in (managed or [])}
-    lines = data.decode("utf-8", "replace").splitlines()
-    real = [line for line in lines if line.strip() and not line.strip().startswith("#")]
-    if real and all(line.strip() in managed_set for line in real):
-        if not check:
-            gi.unlink()
-        return f"{'would-remove-file' if check else 'removed'} ({len(lines)} lines)"
-    return "unchanged"
+        else:
+            gi.write_bytes(rest)
+    verb = (
+        ("would-remove-file" if check else "removed") if whole else ("would-revert" if check else "reverted")
+    )
+    return f"{verb} ({removed} lines)"
 
 
 def _prune_empty_dirs(target: Path, rels: list[str]) -> list[str]:
@@ -126,7 +123,7 @@ def main() -> int:
         return 1
 
     file_plan = plan_files(target, manifest)
-    gi_status = revert_gitignore(target, manifest.get("gitignore_added") or [], check=args.check)
+    gi_status = revert_gitignore(target, manifest, check=args.check)
 
     removed_dirs: list[str] = []
     if not args.check:

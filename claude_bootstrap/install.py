@@ -66,7 +66,7 @@ def install_create_only(
     - force=True: always overwrite (wins over update).
 
     Returns one of: created | exists-skipped | overwritten | unchanged
-    | diverged (.new) | would-create | would-overwrite | would-write-new
+    | diverged (.new) | diverged (.new kept) | would-create | would-overwrite | would-write-new
     """
     if check:
         if target_path.exists():
@@ -89,6 +89,8 @@ def install_create_only(
             return "overwritten"
         if update:
             new_path = target_path.with_suffix(target_path.suffix + ".new")
+            if new_path.exists():  # the user's, or edited by the user: `main` removed ours
+                return "diverged (.new kept)"
             _safe_write(new_path, content)
             return "diverged (.new)"
         return "exists-skipped"
@@ -121,7 +123,8 @@ def install_gitignore(
         return "created", managed_lines
 
     existing = _safe_read(target_path).splitlines()
-    existing_set = {line.strip() for line in existing if line.strip() and not line.strip().startswith("#")}
+    # Leading spaces are part of a pattern: " .env" does not cover ".env".
+    existing_set = {line.rstrip() for line in existing if line.strip() and not line.startswith("#")}
 
     new_lines = []
     for line in template_lines:
@@ -148,12 +151,86 @@ def install_gitignore(
 
 
 MANIFEST_REL = ".claude/.bootstrap-manifest.json"
-# Statuses that mean "this file is ours to track (and later remove)".
-_OWNED_STATUSES = {"created", "overwritten", "unchanged"}
+# Statuses that mean "this run wrote the file, so it is ours to track (and later remove)".
+_OWNED_STATUSES = {"created", "overwritten"}
 
 
 def _sha256_path(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def inside_without_links(target: Path, rel: str) -> bool:
+    """Tell whether rel stays in target and no part of it is a link: install creates none."""
+    path = target / rel
+    return (
+        ".." not in path.parts
+        and not any(p.is_symlink() for p in [path, *path.parents] if target in p.parents)
+        and target in path.parents
+    )
+
+
+def _read_prior_manifest(target: Path) -> dict:
+    """Return the manifest of an earlier install, or {} when there is none we can read."""
+    try:
+        prior = json.loads((target / MANIFEST_REL).read_text())
+        {f["path"]: f["sha256"] for f in prior.get("files", [])}
+    except (OSError, ValueError, AttributeError, KeyError, TypeError):
+        return {}
+    return prior
+
+
+def _untouched_new_files(target: Path, prior_files: dict[str, str]) -> list[str]:
+    """List the `<path>.new` files a previous update wrote and nobody edited since."""
+    return [
+        rel
+        for rel, sha in prior_files.items()
+        if rel.endswith(".new")
+        and inside_without_links(target, rel)
+        and (target / rel).is_file()
+        and _sha256_path(target / rel) == sha
+    ]
+
+
+def _report_new_files(actions: list, target: Path, stale: list[str], *, check: bool) -> list:
+    """Say in the plan which `.new` files stay and which stale ones go."""
+    rewritten = {f"{rel}.new" for rel, status in actions if status in ("would-write-new", "diverged (.new)")}
+    if check:
+        actions = [
+            (rel, "would-keep-new")
+            if status == "would-write-new" and f"{rel}.new" not in stale and (target / f"{rel}.new").exists()
+            else (rel, status)
+            for rel, status in actions
+        ]
+    gone = "would-remove-stale" if check else "removed-stale"
+    return actions + [(rel, gone) for rel in stale if rel not in rewritten]
+
+
+def gitignore_record(status: str, before: bytes | None, after: bytes, prior: dict) -> dict:
+    """Return what uninstall needs to take back our .gitignore lines, and only those.
+
+    `gitignore_blocks` holds the exact text this tool wrote, read back from disk so the line
+    endings are the real ones; `gitignore_created` says whether the file is ours as a whole.
+    """
+    if status == "created":
+        return {"gitignore_blocks": [after.decode()], "gitignore_created": True}
+    record = {k: prior[k] for k in ("gitignore_blocks", "gitignore_created") if k in prior}
+    if "gitignore_blocks" in record:  # forget blocks somebody already deleted or edited
+        rest, kept = before or b"", []
+        for block in record["gitignore_blocks"]:
+            if block.encode() in rest:
+                rest = rest.replace(block.encode(), b"", 1)
+                kept.append(block)
+        record["gitignore_blocks"] = kept
+    if status.startswith("merged"):
+        record["gitignore_blocks"] = [
+            *record.get("gitignore_blocks", []),
+            after[len(before or b"") :].decode(),
+        ]
+    if not prior:  # a file that was here before the first install is the user's
+        record.setdefault("gitignore_blocks", [])
+    if "gitignore_blocks" in record:
+        record.setdefault("gitignore_created", False)
+    return record
 
 
 def build_manifest_content(
@@ -162,6 +239,7 @@ def build_manifest_content(
     gitignore_managed: list[str],
     prior_files: dict[str, str],
     *,
+    gitignore: dict | None = None,
     version: str,
     profile_name: str | None,
     profiles: list | None = None,
@@ -171,8 +249,10 @@ def build_manifest_content(
     Records every owned file's sha256, plus the `<path>.new` files written on
     update. Carries forward prior-manifest entries still on disk so an `update`
     that sees a file *diverged* doesn't drop it from tracking — uninstall's
-    sha-check still protects genuine user edits (mismatch → kept). Sorted by
-    path → byte-stable + idempotent (no timestamp).
+    sha-check still protects genuine user edits (mismatch → kept). A file that is
+    "unchanged" keeps its earlier hash, so an edit that happens to match this run is
+    still an edit; if no earlier manifest lists it, it was there before us and is not
+    recorded. Sorted by path → byte-stable + idempotent (no timestamp).
     """
     files: dict[str, str] = {}
     for path, sha in (prior_files or {}).items():
@@ -193,6 +273,7 @@ def build_manifest_content(
         "profile": profile_name or "universal-software",  # scalar kept for back-compat readers
         "files": [{"path": p, "sha256": files[p]} for p in sorted(files)],
         "gitignore_added": gitignore_managed,
+        **(gitignore or {}),
     }
     if profiles:
         # D06: the multi-profile union records the full set; absent for single (byte-identical).
@@ -550,6 +631,13 @@ def main() -> int:
         sys.stderr.write(f"ERROR: templates base dir not found: {base}\n")
         return 1
 
+    prior = _read_prior_manifest(target)
+    prior_files = {f["path"]: f["sha256"] for f in prior.get("files", [])}
+    stale_new = _untouched_new_files(target, prior_files) if args.update else []
+    if not args.check:
+        for rel in stale_new:
+            (target / rel).unlink()
+
     actions: list[tuple[str, str]] = []
 
     rendered_claude = render_jinja(base / "CLAUDE.md.j2", vars_dict)
@@ -660,6 +748,8 @@ def main() -> int:
         )
     )
 
+    gitignore_path = target / ".gitignore"
+    gitignore_before = gitignore_path.read_bytes() if gitignore_path.exists() else None
     gitignore_status, gitignore_managed = install_gitignore(
         base / ".gitignore", target / ".gitignore", force=args.force, check=args.check
     )
@@ -729,24 +819,22 @@ def main() -> int:
             )
         )
 
+    actions = _report_new_files(actions, target, stale_new, check=args.check)
+
     # Uninstall manifest: written last (so it can hash every other file), only on
     # a real write (a dry-run leaves nothing to uninstall). force=True keeps it an
     # accurate mirror of current state, but install_create_only still returns
     # "unchanged" when content is byte-identical → init stays idempotent.
     if not args.check:
         manifest_path = target / ".claude" / ".bootstrap-manifest.json"
-        prior_files: dict[str, str] = {}
-        if manifest_path.exists():
-            try:
-                prior = json.loads(manifest_path.read_text())
-                prior_files = {f["path"]: f["sha256"] for f in prior.get("files", [])}
-            except (json.JSONDecodeError, KeyError, TypeError):
-                prior_files = {}
         manifest_content = build_manifest_content(
             target,
             actions,
             gitignore_managed,
             prior_files,
+            gitignore=gitignore_record(
+                gitignore_status, gitignore_before, gitignore_path.read_bytes(), prior
+            ),
             version=vars_dict.get("bootstrap_version") or VERSION,
             profile_name=profile_name,
             profiles=active_profiles if is_multi else None,

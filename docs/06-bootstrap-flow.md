@@ -356,6 +356,9 @@ Applies to `CLAUDE.md`, `PROJECT-STATE.md`, `.claude/settings.json`.
 | File exists, identical content | `unchanged` | `unchanged` | `unchanged` |
 | File exists, different content | `exists-skipped` | `overwritten` | `diverged (.new)` |
 
+Under `update`, a `.new` file from an earlier update is replaced only if nobody edited it; an
+edited one stays, with status `diverged (.new kept)`.
+
 ### soft-merge (`.gitignore`)
 
 Reads the existing `.gitignore` and appends only the template lines not already present (comments
@@ -367,11 +370,16 @@ are ignored in the comparison). Re-running produces no duplicate lines.
 | Every line already present | `unchanged` |
 | New lines to append | `merged (N lines)` |
 
+The manifest records the exact text added. `uninstall` removes that text while it is intact and
+leaves every other line; a block edited by the user stays. The file is
+deleted only if the installation created it and nothing else is left. A manifest written by 1.0.0
+has no such record, so its lines stay: remove by hand the ones it added, if you
+want. They are under a marker only when the file already existed.
+
 ### Evidence of idempotence
 
-`tests/test_install.py` runs `init` twice into the same directory and requires the second pass to
-report every file as `unchanged` — byte-identical between the repository templates and the files
-already on disk.
+`tests/test_install.py` runs `init` twice into the same directory and checks that the
+main files are left as they were, and that the manifest is byte-identical after the second pass.
 
 ---
 

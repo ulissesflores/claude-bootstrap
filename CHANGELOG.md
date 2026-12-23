@@ -6,6 +6,36 @@ The format follows [Keep a Changelog v1.1.0](https://keepachangelog.com/en/1.1.0
 
 ## [Unreleased]
 
+### User content is no longer lost on uninstall or update (2026-12-23)
+
+The faults in what `uninstall`, `update` and the `skill` commands keep are present in 1.0.0-rc1 and
+1.0.0.
+
+**Fixed:**
+- `uninstall` dropped every `.gitignore` line below the marker, including lines the user added
+  there, and could delete a `.gitignore` that existed before the installation. It now takes out
+  only the exact text the installation wrote, and leaves the block alone if somebody edited it.
+  A manifest written by 1.0.0 does not say which lines those are, so they all stay.
+- A file that existed before the installation and was identical to a template was recorded as
+  ours and deleted by `uninstall`. It is no longer recorded. A manifest written by 1.0.0 already
+  lists such files and cannot tell them apart: copy them before uninstalling.
+- `update` overwrote a `<file>.new` the user had edited. It now keeps it.
+- `skill update` and `skill add --force` deleted an edited skill. The previous copy now moves to
+  `.claude/skill-backups/`.
+- A reinstall recorded the user's edit as ours when it matched the new content, and `uninstall`
+  followed links the user had made. Both now count as edits.
+- A manifest entry pointing outside the project was followed. It is now ignored.
+- A pattern with a leading space counted as covering the one without it (` .env` for `.env`).
+- `skill add --force` stopped with an error when the installed skill was a link.
+- `skill remove .` deleted the whole skills directory. Only one skill name is accepted.
+- The dry run of `update` now says which `<file>.new` stay and which stale ones go.
+- The weekly provenance job failed on the one documented edit (`api-design-reviewer`); the
+  edited file is now pinned by hash.
+
+**Changed:**
+- `uninstall` leaves in place whatever is reached through a symbolic link.
+- READMEs, metadata and docs: PyPI status, skill counts, bundle licenses, scope of the checks.
+
 ## [1.0.0] — 2026-08-11
 
 **First public release.** The state-of-the-art publication gate (`D1-D8`) closed: licensing
